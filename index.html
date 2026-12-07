@@ -477,11 +477,11 @@ details.done .up{background:var(--panel)}
   <div class="accbox" id="accBox2"></div>
   <div class="optrow"><div><b>Música</b><small>Lofi tranquilo de fondo</small></div><button class="tog" id="musTog" role="switch"></button></div>
   <div id="installBox"></div>
-  <p><b style="color:var(--ink)">Créditos</b><br>Sonidos: Case Portman Audio, “Cute &amp; Cozy UI SFX” (muestra gratuita).<br>Música: lofi original del juego.<br>Perrito y disfraces: arte provisional del prototipo.</p>
-  <button class="btn ghosty" id="howBtn">Cómo jugar</button>
-  <button class="btn ghosty" id="newsBtn">Ver novedades</button>
+  <a class="kofi" href="https://ko-fi.com/iroestudios" target="_blank" rel="noopener"><span class="kc">☕</span><div><b>Apoya el juego en Ko-fi</b><small>Si te gusta Perritos en Sobres, puedes invitarme un café</small></div><span class="ka">›</span></a>
+  <div class="obtns"><button class="btn ghosty" id="howBtn">Cómo jugar</button><button class="btn ghosty" id="newsBtn">Novedades</button></div>
   <button class="btn ghosty" id="resetBtn">Reiniciar partida</button>
   <button class="btn" id="moreClose">Cerrar</button>
+  <p class="cred"><b>Créditos</b> · Sonidos: Case Portman Audio, “Cute &amp; Cozy UI SFX” (muestra gratuita) · Música: lofi original del juego · Un juego de Iro Estudios</p>
 </div></div>
 <div class="ov" id="helpOv"><div class="sheet help">
   <h2>Cómo jugar</h2>
@@ -541,6 +541,11 @@ details.done .up{background:var(--panel)}
 .acc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:16px;padding:10px 12px;background:#EEF4FF;color:#23324F}
 .acc.ok{background:#E3F4DA;color:#2E4A22}
 .acc b{font:600 15px Fredoka,sans-serif;display:block}.acc small{display:block;font-size:12.5px;opacity:.85;margin-top:2px;word-break:break-word}
+.kofi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:#FFE9E3;color:#5A2A1E;border-radius:16px;padding:10px 14px;margin-top:8px;text-decoration:none;box-shadow:0 3px 0 #F3C9BC}
+.kofi .kc{font-size:26px;line-height:1}.kofi b{font:600 16px Fredoka,sans-serif;display:block}.kofi small{font-size:12.5px;opacity:.8;line-height:1.25;display:block}.kofi .ka{font:700 26px Fredoka,sans-serif;opacity:.6}
+.obtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.obtns .btn{margin-top:10px}
+#moreOv .btn{min-height:46px;font-size:16.5px}#moreOv .btn.ghosty{margin-top:10px}
+.cred{font-size:11.5px;color:var(--soft);text-align:center;margin:10px 0 0;line-height:1.35}.cred b{color:var(--ink)}
 .optrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:16px;padding:10px 14px;margin-top:8px}
 .optrow b{font:600 16px Fredoka,sans-serif;display:block}.optrow small{color:var(--soft);font-size:12.5px}
 .tog{width:54px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
@@ -1782,10 +1787,10 @@ async function loginGoogle(){
 function accHTML(){
   if(!NET.sb)return'';
   if(isLinked())return `<div class="acc ok"><div><b>Cuenta vinculada con Google</b><small>${esc(NET.user.email||'')} · tu progreso se guarda en la nube</small></div></div>`;
-  return `<div class="acc"><div><b>Estás jugando como invitado</b><small>Vincula tu cuenta para no perder tu progreso si cambias de celular o navegador.</small></div><button class="gbtn" data-acc="link">${GICON}Vincular</button></div>`;
+  return `<div class="acc"><div><b>Estás jugando como invitado</b><small>Vincula Google para no perder tu progreso.</small></div><button class="gbtn" data-acc="link">${GICON}Vincular</button></div>`;
 }
 function renderAcc(){
-  const h=accHTML();$('accBox').innerHTML=h;$('accBox2').innerHTML=h?`<p style="margin:0 0 4px"><b style="color:var(--ink)">Cuenta</b></p>${h}`:'';
+  const h=accHTML();$('accBox').innerHTML=h;$('accBox2').innerHTML=h;
   $('startGBox').hidden=!NET.sb;
   const lk=isLinked(),gb=$('startG');gb.classList.toggle('done',lk);gb.disabled=lk;
   gb.innerHTML=lk?'✓ Vinculada con Google':GICON+'Continuar con Google';
