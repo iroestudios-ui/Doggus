@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Perritos en Sobres</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFE6CF">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Perritos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -112,6 +119,13 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .pup.lift{opacity:.25}
 .pup.pet svg{animation:squish .35s}
 .pup.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.pup.jump{z-index:3}.pup.jump svg{animation:jump .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes jump{0%{transform:scale(.55) translateY(0)}35%{transform:scale(1.18,1.08) translateY(-16%)}60%{transform:scale(.94,1.04) translateY(0)}80%{transform:scale(1.04,.96)}100%{transform:scale(1)}}
+.mring{position:fixed;z-index:55;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%) scale(.4);border:4px solid #FFE27A;box-shadow:0 0 18px rgba(255,214,90,.9);animation:mring .6s ease-out forwards}
+.mring.leg{border-color:#fff;box-shadow:0 0 30px #FFD95A,0 0 60px #E0567E}
+@keyframes mring{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.mpt{position:fixed;z-index:56;pointer-events:none;transform:translate(-50%,-50%);font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.25);animation:mpt .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mpt{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1);opacity:0}}
 @keyframes squish{30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.08)}}
 @keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
 .stars{position:absolute;left:3px;bottom:2px;font:700 10px/1 Fredoka,sans-serif;letter-spacing:-.5px;color:#fff;background:rgba(59,42,42,.55);border-radius:8px;padding:2px 5px;pointer-events:none}
@@ -221,7 +235,20 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .buy{min-width:84px;min-height:44px;border-radius:13px;background:var(--gold);color:#4A2E08;font:600 15px Fredoka,sans-serif;box-shadow:0 3px 0 var(--gold2);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;white-space:nowrap}
 .buy svg{width:15px;height:15px;filter:drop-shadow(0 0 0 #8A5A10) brightness(.85)}
 .buy.off{filter:grayscale(.8);opacity:.6}.buy.max{background:var(--line);box-shadow:none;color:var(--soft)}
-.shop-top{position:sticky;top:-18px;z-index:3;background:var(--panel);margin:-18px -18px 0;padding:18px 18px 10px;border-bottom:2px solid var(--line)}
+.shop-top{position:sticky;top:-18px;z-index:3;background:var(--panel);margin:-18px -18px 0;padding:14px 16px 10px;border-bottom:2px solid var(--line)}
+.shop #shopSub{margin:2px 0 0;font-size:12.5px}
+.shop .tabs{margin-top:8px}.shop .tabs button{font-size:14px;min-height:38px}
+.xbtn{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none}
+.shop-row .shop-coins{margin-left:auto}
+.shop .ups{gap:6px;margin-top:8px}
+.shop .up{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:7px 8px 7px 9px;border-radius:14px}
+.shop .up>svg{width:34px;height:34px}
+.shop .tabs button{white-space:nowrap;position:relative}
+.shop .tabs button.hot::after{content:'';position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--coral)}
+.shop .up b{font-size:15px}.shop .up small{font-size:12px;line-height:1.2}
+.shop .up .lvc{font:700 10.5px Nunito,sans-serif;color:var(--violet);margin-left:6px;vertical-align:1px}
+.shop .buy{min-width:78px;min-height:42px;font-size:14px}
+.shop .prest{margin-top:10px}
 .shop-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .shop-row h2{margin:0}
 .shop-coins{display:inline-flex;align-items:center;gap:6px;font:700 20px Fredoka,sans-serif}.shop-coins svg{width:22px;height:22px}
@@ -239,7 +266,7 @@ details.done .up{background:var(--panel)}
 .prest{margin-top:16px;border-radius:20px;padding:14px;background:linear-gradient(160deg,#7B5BC9,#5B3FA0);color:#fff}
 .prest h3{margin:0;font:600 20px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
 .prest p{color:#E9E0FF;margin:6px 0;font-size:14px}
-.prest .btn{background:#FFD95A;color:#4A2E08;box-shadow:0 4px 0 #C99A1E;margin-top:10px}
+.prest[hidden]{display:none}.prest .btn{background:#FFD95A;color:#4A2E08;box-shadow:0 4px 0 #C99A1E;margin-top:10px}
 .prest .btn.off{opacity:.55}
 .fx.small{font-size:15px}
 #newPic svg{width:100%;height:100%;overflow:visible}
@@ -261,8 +288,11 @@ details.done .up{background:var(--panel)}
   <h2 id="newName"></h2><p id="newInfo"></p>
   <button class="btn" id="newClose">¡Genial!</button>
 </div></div>
-<div class="ov" id="shopOv"><div class="sheet">
-  <div class="shop-top"><div class="shop-row"><h2>Mejoras</h2><span class="shop-coins" id="shopCoins"></span></div><p id="shopSub"></p><div class="seg buyseg" id="buySeg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Máx.</button></div></div>
+<div class="ov" id="shopOv"><div class="sheet shop">
+  <div class="shop-top"><div class="shop-row"><h2>Mejoras</h2><span class="shop-coins" id="shopCoins"></span><button class="xbtn" id="shopClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></div>
+  <p id="shopSub"></p>
+  <div class="tabs" id="shopTabs"><button data-t="prod" class="on">Producción</button><button data-t="corral">Corral</button><button data-t="prest">Concurso</button></div>
+  <div class="seg buyseg" id="buySeg"><button data-m="1" class="on">x1</button><button data-m="10">x10</button><button data-m="max">Máx.</button></div></div>
   <div class="ups" id="ups"></div>
   <div class="prest">
     <h3><svg viewBox="0 0 30 30" width="28" height="28"><path d="M7 9a3 3 0 1 1 4-3l8 8a3 3 0 1 1 3 4 3 3 0 1 1-4 3l-8-8a3 3 0 1 1-3-4z" fill="#FFD95A"/></svg>Concurso Canino</h3>
@@ -270,7 +300,6 @@ details.done .up{background:var(--panel)}
     <div class="pmeter"><i id="prestBar"></i></div><p id="prestNext" style="margin:4px 0 0;font-size:13px"></p>
     <button class="btn" id="prestBtn"></button>
   </div>
-  <button class="btn ghosty" id="shopClose">Cerrar</button>
 </div></div>
 <div class="ov" id="misOv"><div class="sheet">
   <h2>Misiones diarias</h2><p id="misSub"></p>
@@ -288,6 +317,7 @@ details.done .up{background:var(--panel)}
 <div class="ov" id="moreOv"><div class="sheet">
   <h2>Opciones</h2>
   <div class="accbox" id="accBox2"></div>
+  <div id="installBox"></div>
   <p><b style="color:var(--ink)">Créditos</b><br>Sonidos: Case Portman Audio, “Cute &amp; Cozy UI SFX” (muestra gratuita).<br>Perrito y disfraces: arte provisional del prototipo.</p>
   <button class="btn ghosty" id="resetBtn">Reiniciar partida</button>
   <button class="btn" id="moreClose">Cerrar</button>
@@ -480,14 +510,14 @@ const SIZES=[16,20,25], DELIV=[0,180,140,105,75,50], OFFP=[25,40,55,75,100], OFF
 const tickFor=l=>6*Math.pow(.92,l);
 const rarePct=l=>(10+3.8*l)/(100+3.8*l)*100;
 const UP=[
-  {id:'snack',grp:'Producción',n:'Galletas premium',info:'Más monedas por perrito',base:100,g:1.6,max:100,eff:l=>`+${l*25}%`},
-  {id:'speed',grp:'Producción',n:'Juguetes',info:'Producen más rápido',base:500,g:2,max:15,eff:l=>`cada ${tickFor(l).toFixed(1)} s`},
-  {id:'auto',grp:'Producción',n:'Canasto recolector',info:'Recoge las monedas solo',base:2000,g:1,max:1,eff:l=>l?'activo':'sin canasto'},
-  {id:'yard',grp:'Corral',n:'Corral más grande',info:'Más espacio para perritos',base:3000,g:6,max:2,eff:l=>`${SIZES[l]} espacios`},
-  {id:'luck',grp:'Sobres',n:'Trébol',info:'Mejores sobres',base:1500,g:2.2,max:10,eff:l=>`${Math.round(rarePct(l))}% raros, ${4*l}% de ★★`},
-  {id:'deliv',grp:'Sobres',n:'Cartero',info:'Sobres normales gratis',base:2500,g:2.4,max:5,eff:l=>l?`uno cada ${DELIV[l]} s`:'no viene'},
-  {id:'pens',grp:'Corral',n:'Corral extra',info:'Otro corral de 25 espacios',base:25000,g:8,max:2,req:()=>lv('yard')>=2,reqTxt:'Primero agranda el corral al máximo',eff:l=>`${l+1} corral${l?'es':''}`},
-  {id:'sleep',grp:'Sin conexión',n:'Camita',info:'Ganancias sin conexión',base:4000,g:3,max:4,eff:l=>`${OFFP[l]}% por ${OFFH[l]} h`}
+  {id:'snack',grp:'prod',n:'Galletas premium',info:'Más monedas por perrito',base:100,g:1.6,max:100,eff:l=>`+${l*25}%`},
+  {id:'speed',grp:'prod',n:'Juguetes',info:'Producen más rápido',base:500,g:2,max:15,eff:l=>`cada ${tickFor(l).toFixed(1)} s`},
+  {id:'auto',grp:'prod',n:'Canasto recolector',info:'Recoge las monedas solo',base:2000,g:1,max:1,eff:l=>l?'activo':'sin canasto'},
+  {id:'yard',grp:'corral',n:'Corral más grande',info:'Más espacio para perritos',base:3000,g:6,max:2,eff:l=>`${SIZES[l]} espacios`},
+  {id:'luck',grp:'corral',n:'Trébol',info:'Mejores sobres',base:1500,g:2.2,max:10,eff:l=>`${Math.round(rarePct(l))}% raros · ★★ ${4*l}%`},
+  {id:'deliv',grp:'corral',n:'Cartero',info:'Sobres normales gratis',base:2500,g:2.4,max:5,eff:l=>l?`uno cada ${DELIV[l]} s`:'no viene'},
+  {id:'pens',grp:'corral',n:'Corral extra',info:'Otro corral de 25 espacios',base:25000,g:8,max:2,req:()=>lv('yard')>=2,reqTxt:'Primero agranda el corral al máximo',eff:l=>`${l+1} corral${l?'es':''}`},
+  {id:'sleep',grp:'prod',n:'Camita',info:'Ganancias sin conexión',base:4000,g:3,max:4,eff:l=>`${OFFP[l]}% por ${OFFH[l]} h`}
 ];
 const UPIC={
   snack:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="#D9A066"/><circle cx="22" cy="22" r="14" fill="#E8B87C"/><circle cx="16" cy="17" r="2.6" fill="#6B4226"/><circle cx="27" cy="15" r="2.2" fill="#6B4226"/><circle cx="25" cy="26" r="2.8" fill="#6B4226"/><circle cx="15" cy="27" r="2" fill="#6B4226"/></svg>',
@@ -827,9 +857,24 @@ function merge(from,to){
   const isNew=discover(nc,nl);
   if(leg){sfx('Pack_Shine');setTimeout(()=>sfx(isNew?'Card_Registered':'Success'),450)}else sfx(isNew?'Card_Registered':'Unlock');
   renderGrid();renderHud();save();
-  const el=grid.querySelector(`.pup[data-i="${to}"]`);if(el)el.classList.add('pop');
-  const [x,y]=cellCenter(to);floatTxt(x-10,y,leg?'¡Legendario!':'¡'+st(nc,nl)+'!');
-  if(isNew)setTimeout(showNext,500);
+  const el=grid.querySelector(`.pup[data-i="${to}"]`);if(el)el.classList.add('jump');
+  const cr=grid.children[to].getBoundingClientRect();
+  mergeFx(cr.left+cr.width/2,cr.top+cr.height/2,cr.width,nl,leg);
+  const [x,y]=cellCenter(to);setTimeout(()=>floatTxt(x-10,y-8,leg?'¡Legendario!':'¡'+st(nc,nl)+'!'),180);
+  if(navigator.vibrate)try{navigator.vibrate(leg?[30,40,60]:25)}catch(e){}
+  if(isNew)setTimeout(showNext,650);
+}
+const FXCOL=['#FFD95A','#FF9EB5','#FFFFFF','#9EE3A8','#B9A3F0'];
+function mergeFx(x,y,w,lvl,leg){
+  const n=leg?26:10+lvl*3,R=w*(leg?1.5:.85+lvl*.12);
+  const ring=document.createElement('div');ring.className='mring'+(leg?' leg':'');ring.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w}px`;document.body.appendChild(ring);
+  setTimeout(()=>ring.remove(),700);
+  for(let k=0;k<n;k++){
+    const a=Math.PI*2*k/n+Math.random()*.6,d=R*(.55+Math.random()*.6),e=document.createElement('span');
+    e.className='mpt';e.textContent=k%3===0?'♥':'✦';
+    e.style.cssText=`left:${x}px;top:${y}px;color:${leg?FXCOL[k%FXCOL.length]:FXCOL[k%3]};font-size:${12+Math.random()*(leg?14:9)}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${(Math.random()*240-120)|0}deg;animation-delay:${Math.random()*60}ms`;
+    document.body.appendChild(e);setTimeout(()=>e.remove(),900);
+  }
 }
 function sell(i,x,y){
   const p=S.grid[i];if(!p)return;const v=earn(p)*5+(p.b||0);
@@ -843,7 +888,7 @@ function collect(i,tap){
 }
 
 /* ---------- Mejoras y concurso ---------- */
-let buyMode='1';
+let buyMode='1',shopTab='prod';
 const costN=(u,k)=>{let c=0,l=lv(u.id);for(let i=0;i<k;i++)c+=Math.round(u.base*Math.pow(u.g,l+i));return c};
 function buyCount(u){
   const left=u.max-lv(u.id);if(left<=0)return 0;
@@ -858,16 +903,17 @@ function etaTxt(cost){
 }
 function upRow(u){
   const l=lv(u.id),max=l>=u.max,lock=u.req&&!u.req();
-  return `<div class="up" data-id="${u.id}">${UPIC[u.id]}<div><b>${u.n}<span class="tag" hidden>Recomendada</span></b><small>${lock?u.reqTxt:`${u.info}: ${u.eff(l)}${max?'':' → '+u.eff(Math.min(u.max,l+(buyCount(u)||1)))}`}</small><span class="lv">${u.max>1?`Nivel ${l}/${u.max}`:(max?'Comprado':'Compra única')}</span><span class="eta"></span></div>
+  return `<div class="up" data-id="${u.id}">${UPIC[u.id]}<div><b>${u.n}<span class="lvc">${u.max>1?`Nv ${l}/${u.max}`:(max?'Comprado':'')}</span></b><small>${lock?u.reqTxt:`${u.eff(l)}${max?'':' → '+u.eff(Math.min(u.max,l+(buyCount(u)||1)))}`}</small><span class="eta"></span></div>
     <button class="buy${max||lock?' max':''}" data-id="${u.id}">${max?'Máx.':lock?'Bloqueado':''}</button></div>`;
 }
 function renderShop(){
   $('shopSub').textContent=`Multiplicador total x${mult().toFixed(2)} · álbum +${S.disc.length*2}% · huesos +${S.huesos*10}%`;
   $('buySeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===buyMode));
-  const open=UP.filter(u=>lv(u.id)<u.max),done=UP.filter(u=>lv(u.id)>=u.max);
-  const groups=[...new Set(open.map(u=>u.grp))];
-  $('ups').innerHTML=groups.map(g=>`<div class="grp">${g}</div>`+open.filter(u=>u.grp===g).map(upRow).join('')).join('')
-    +(done.length?`<details class="done"><summary>Completadas (${done.length})</summary>${done.map(upRow).join('')}</details>`:'');
+  const pr=shopTab==='prest';
+  $('shopTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===shopTab));
+  $('buySeg').hidden=pr;$('ups').hidden=pr;document.querySelector('#shopOv .prest').hidden=!pr;
+  const list=UP.filter(u=>u.grp===shopTab).sort((a,b)=>(lv(a.id)>=a.max)-(lv(b.id)>=b.max));
+  $('ups').innerHTML=pr?'':list.map(upRow).join('');
   refreshShop();
 }
 function refreshShop(){
@@ -889,7 +935,9 @@ function refreshShop(){
   $('prestNext').textContent=`Llevas ${fmt(S.runEarned)} monedas ganadas · siguiente hueso a las ${fmt(nxt)}`;
   if(pb.dataset.armed!=='1')pb.textContent=g>0?`Inscribirse (+${g} hueso${g>1?'s':''})`:`Necesitas ${fmt(needFor(1))} monedas ganadas`;
   pb.classList.toggle('off',g<1);
+  const ct=$('shopTabs').querySelector('[data-t="prest"]');if(ct)ct.classList.toggle('hot',g>0);
 }
+$('shopTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shopTab=b.dataset.t;sfx('Clicked_Out');renderShop()});
 $('buySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;buyMode=b.dataset.m;sfx('Clicked_Out');renderShop()});
 $('ups').addEventListener('click',e=>{
   const b=e.target.closest('.buy');if(!b)return;
@@ -960,7 +1008,7 @@ $('albumBtn').onclick=()=>{renderAlbum();openOv('albumOv');sfx('Menu_Open')};
 $('albumClose').onclick=()=>{closeOv('albumOv');sfx('Menu_Close')};
 $('helpBtn').onclick=()=>{openOv('helpOv');sfx('Menu_Open')};
 $('helpClose').onclick=()=>{closeOv('helpOv');sfx('Menu_Close');if(!S.seenHelp){S.seenHelp=true;save();setTimeout(()=>toast('¡Abre tu sobre de regalo!'),300)}};
-$('moreBtn').onclick=()=>{renderAcc();$('resetBtn').textContent='Reiniciar partida';openOv('moreOv');sfx('Menu_Open')};
+$('moreBtn').onclick=()=>{renderAcc();renderInstall();$('resetBtn').textContent='Reiniciar partida';openOv('moreOv');sfx('Menu_Open')};
 $('moreClose').onclick=()=>{closeOv('moreOv');sfx('Menu_Close')};
 $('resetBtn').onclick=()=>{
   const b=$('resetBtn');
@@ -1325,6 +1373,23 @@ if(AUTH_ERR){
   else setTimeout(()=>toast('Google: '+AUTH_ERR,'Warning'),500);
 }
 {const t=sessionStorage.getItem('perritos-toast');if(t){sessionStorage.removeItem('perritos-toast');setTimeout(()=>toast(t,'Success'),700)}}
+/* ---------- Instalar como app ---------- */
+let installEvt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+const hasPWA=()=>!!document.querySelector('link[rel="manifest"]');
+if(hasPWA()&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;renderInstall();
+  try{if(!localStorage.getItem('perritos-install-tip')){localStorage.setItem('perritos-install-tip','1');setTimeout(()=>toast('Puedes instalar Perritos como app: ⋯ → Instalar',null),4000)}}catch(x){}});
+window.addEventListener('appinstalled',()=>{installEvt=null;renderInstall();toast('¡Perritos quedó instalado en tu celular!','Success')});
+function renderInstall(){
+  const box=$('installBox');if(!box)return;
+  if(!hasPWA()||isStandalone()){box.innerHTML='';return}
+  const can=!!installEvt,ios=isIOS();
+  if(!can&&!ios){box.innerHTML='';return}
+  box.innerHTML=`<div class="acc" style="margin-top:10px;background:#FFF3C9;color:#5A3B10"><div><b>Instalar como app</b><small>${can?'Ábrelo desde tu pantalla de inicio, a pantalla completa.':'En iPhone: toca Compartir y luego "Agregar a inicio".'}</small></div>${can?'<button class="gbtn" id="installBtn">Instalar</button>':''}</div>`;
+  const b=$('installBtn');if(b)b.onclick=async()=>{sfx('Button_Pressed');try{installEvt.prompt();const r=await installEvt.userChoice;if(r&&r.outcome==='accepted')installEvt=null}catch(e){}renderInstall()};
+}
 /* ---------- Misiones diarias y racha ---------- */
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const MPOOL=[
