@@ -26,7 +26,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overflow-x:hidden}
+button,a,input,.pup,.cell,.ov,.sheet{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;touch-action:manipulation;overflow-x:hidden;overflow-x:clip;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
@@ -117,9 +119,18 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .yard{position:relative;border-radius:26px;padding:12px;background:var(--wood);box-shadow:0 6px 0 var(--wood2),inset 0 0 0 4px var(--wood2)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;border-radius:18px;
  background:repeating-linear-gradient(135deg,var(--grass) 0 18px,var(--grass2) 18px 36px);touch-action:none}
-.ybar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch;margin:0 0 8px}
+.ybar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch;margin:0 0 8px}
 .ytabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.sortbtn{grid-column:2;min-height:44px;padding:0 12px;border-radius:12px;background:#FFF3E2;color:#6B3F1D;font:600 14px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--wood2)}
+.pawbtn{grid-column:2;min-height:44px;padding:0 10px 0 6px;border-radius:12px;background:#EDE5FF;color:#4A3290;font:700 13px Nunito,sans-serif;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 0 var(--wood2)}
+.pawbtn[hidden]{display:none}.pawbtn img{width:30px;height:30px}.pawbtn.off{background:#F1E6DA;color:#9A8070}.pawbtn.off img{filter:grayscale(1) opacity(.55)}
+.pawbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood2)}
+.pawc{position:fixed;z-index:26;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));transition:left var(--pt,.4s) ease-in-out,top var(--pt,.4s) ease-in-out,opacity .3s}
+.pawc img{width:100%;height:100%;display:block}.pawc.press img{animation:pawp .18s ease-out}
+@keyframes pawp{50%{transform:translate(5px,5px) scale(.9)}}
+.mc.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;background:linear-gradient(90deg,#F3EDFF,#FFF3F6);border-color:#DCCFFF}
+.menu .mc.wide .buy{grid-column:auto;width:auto;min-width:108px}
+.ybar.pawy .sortbtn{font-size:0;gap:0;padding:0 12px}.ybar.pawy .sortbtn svg{width:20px;height:20px}
+.sortbtn{grid-column:3;min-height:44px;padding:0 12px;border-radius:12px;background:#FFF3E2;color:#6B3F1D;font:600 14px Fredoka,sans-serif;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--wood2)}
 .sortbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood2)}
 .ytab.pairs::after{content:'';position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--wood2)}
 .ytab{position:relative}
@@ -163,7 +174,7 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .trash.show{transform:translate(-50%,0)}.trash.hot{background:var(--coral2)}
 </style>
 <button class="goal" id="goalBar" hidden></button>
-<div class="stage" id="stage"><section class="yard"><div class="ybar"><div class="ytabs" id="ytabs" hidden></div><button class="sortbtn" id="sortBtn" aria-label="Ordenar corral"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ordenar</button></div><div class="grid" id="grid" aria-label="Corral"></div></section></div>
+<div class="stage" id="stage"><section class="yard"><div class="ybar"><div class="ytabs" id="ytabs" hidden></div><button class="pawbtn" id="pawBtn" hidden aria-label="Patita mágica"><img id="pawImg" alt=""><span id="pawTxt">ON</span></button><button class="sortbtn" id="sortBtn" aria-label="Ordenar corral"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ordenar</button></div><div class="grid" id="grid" aria-label="Corral"></div></section></div>
 <div class="trash" id="trash"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 7h14l-1.2 13H6.2zM9 4h6l1 2H8z" fill="currentColor"/></svg><span id="trashTxt">Vender</span></div>
 
 <style>
@@ -321,7 +332,7 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .past-head b{font:600 15px Fredoka,sans-serif;display:block}
 .buy.vbuy{flex-direction:row;gap:3px;min-width:64px;background:#FF8FB1;box-shadow:0 3px 0 #D9668C;color:#4A1325}
 .bakery{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:2px;background:linear-gradient(180deg,#FFE9F0,#FFF6F0);border-radius:16px;padding:6px 10px 4px}
-.stand{position:relative;height:120px;aspect-ratio:380/410}
+.stand{position:relative;height:100px;aspect-ratio:380/410}
 .stand .chef{position:absolute;left:25%;top:33.5%;width:50%;aspect-ratio:1}
 .stand .chef img{width:100%;height:100%;display:block}
 .stand .chef.hop img{animation:jump .6s cubic-bezier(.3,1.4,.5,1)}
@@ -333,11 +344,12 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .bk-total{font:700 11.5px Nunito,sans-serif;color:#9A5A78;margin-top:6px;line-height:1.3}
 .bk-total .vela{height:19px;width:auto;vertical-align:-5px;margin:-2px 1px -2px 0}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
-.mc{background:#FFF3F6;border:2px solid #FFD6E2;border-radius:14px;padding:7px 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:6px;color:#3B2A2A}
+.mc{background:#FFF3F6;border:2px solid #FFD6E2;border-radius:14px;padding:5px 7px 6px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;color:#3B2A2A}
+.mc small em{font-style:normal;font-weight:800;color:#7A2E48}
 .mc>svg{width:26px;height:26px}
 .mc b{font:600 14px/1.1 Fredoka,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc small{display:block;font-size:12px;color:#8A6A5E;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc small.val{color:#7A2E48;font-weight:800;font-size:11.5px;margin-top:1px}
-.menu .mc .buy{grid-column:1/-1;min-height:34px;width:100%;font-size:14px;min-width:0}
+.menu .mc .buy{grid-column:1/-1;min-height:31px;width:100%;font-size:14px;min-width:0}
 .mc .buy .q{font:700 10.5px Nunito,sans-serif;opacity:.75;margin-left:3px}
 .mc.max{opacity:.65}
 .news{padding:0 14px;max-height:calc(100svh - 24px)}
@@ -840,7 +852,7 @@ function renderHud(){
   const m=mult();
   const bl=Math.ceil(((S.boostUntil||0)-Date.now())/1000);
   $('multTxt').innerHTML=(m>1.001?`producción · x${m<10?m.toFixed(2):fmt(m)}`:'producción')+(bl>0?`<span class="boostc">⚡x2 ${bl}s</span>`:'');
-  renderGoal();renderChest();
+  renderGoal();renderChest();pawRender();
   const pn=priceN(),pg=priceG();
   $('priceN').innerHTML=S.free>0?COIN+'Gratis':COIN+fmt(pn);
   $('priceG').innerHTML=(S.freeG||0)>0?COIN+'Gratis':COIN+fmt(pg);
@@ -1074,6 +1086,32 @@ function collect(i,tap){
 
 function renderMusTog(){const t=$('musTog');const on=S.music!==false;t.classList.toggle('on',on);t.setAttribute('aria-checked',on);t.setAttribute('aria-label','Música')}
 $('musTog').onclick=()=>{S.music=S.music===false;save();renderMusTog();sfx('Clicked_Out');musReady=true;musicSync()};
+/* ---------- Patita mágica (fusiona sola) ---------- */
+let pawEl=null,pawBusy=false,pawT=0;
+function pawOn(){return pl('patita')>0&&!S.pawOff}
+function pawRender(){const b=$('pawBtn');if(!b)return;const has=pl('patita')>0;b.hidden=!has;document.querySelector('.ybar').classList.toggle('pawy',has);if(!has){pawHide();return}
+  const im=$('pawImg');if(!im.dataset.ok){im.src=PACKURL.HAND;im.dataset.ok=1}b.classList.toggle('off',!!S.pawOff);$('pawTxt').textContent=S.pawOff?'OFF':'ON';if(S.pawOff)pawHide()}
+function pawHide(){if(pawEl){pawEl.style.opacity=0}}
+$('pawBtn').onclick=()=>{S.pawOff=!S.pawOff;save();pawRender();sfx(S.pawOff?'Pause':'Unpause');toast(S.pawOff?'Patita mágica en pausa':'¡Patita mágica trabajando!',null)};
+function pawPair(){
+  const g=S.grid;let best=null;
+  for(let a=0;a<g.length;a++){if(!g[a])continue;for(let b=a+1;b<g.length;b++){if(canMerge(g[a],g[b])&&(!best||g[a].l<g[best[0]].l))best=[a,b]}}
+  return best;
+}
+function pawStep(){
+  const l=pl('patita');pawT=setTimeout(pawStep,Math.max(300,(PAW_T[l]||6)*1000));
+  if(!pawOn()||pawBusy||drag||document.hidden||tutActive()||document.querySelector('.ov.show,.start.show,#newsOv.show')){if(!pawOn())pawHide();return}
+  const pr=pawPair();if(!pr){pawHide();return}
+  const [a,b]=pr,A=grid.children[a],B=grid.children[b];if(!A||!B)return;
+  if(!pawEl){pawEl=document.createElement('div');pawEl.className='pawc';pawEl.innerHTML=`<img src="${PACKURL.HAND}" alt="">`;document.body.appendChild(pawEl)}
+  const t=Math.min(.45,(PAW_T[l]||6)*.35),ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect();
+  pawBusy=true;pawEl.style.setProperty('--pt',t+'s');pawEl.style.opacity=1;
+  pawEl.style.left=(ra.left+ra.width*.5)+'px';pawEl.style.top=(ra.top+ra.height*.45)+'px';
+  setTimeout(()=>{pawEl.classList.remove('press');void pawEl.offsetWidth;pawEl.classList.add('press');
+    setTimeout(()=>{if(!pawEl)return;pawEl.style.left=(rb.left+rb.width*.5)+'px';pawEl.style.top=(rb.top+rb.height*.45)+'px';
+      setTimeout(()=>{pawBusy=false;const g=S.grid;if(pawOn()&&!drag&&canMerge(g[a],g[b])){merge(a,b);if(pawEl){pawEl.classList.remove('press');void pawEl.offsetWidth;pawEl.classList.add('press')}}},t*1000+30)},140)},t*1000+30);
+}
+pawT=setTimeout(pawStep,2500);
 /* ---------- Ventana de premio ---------- */
 let rewCb=null;
 function showReward(o){
@@ -1221,12 +1259,13 @@ const VELA='<img class="vela" src="'+PACKURL.VELA+'" alt="">';
 const PAST=[
   {id:'abuela',n:'Receta de la abuela',sn:'Receta abuela',info:'Más monedas',un:'',k:'Producción',v:l=>`+${l*10}%`,d:l=>`+${l*10}% producción`,max:20,cost:l=>l+1,ic:'snack'},
   {id:'iman',n:'Imán de parejas',sn:'Imán de parejas',info:'Más parejas',un:'',k:'Pareja en sobres',v:l=>`+${l*5}%`,d:l=>`+${l*5}% de pareja`,max:4,cost:l=>[1,2,3,5][l],ic:'luck'},
-  {id:'dulce',n:'Comienzo dulce',sn:'Comienzo dulce',info:'Monedas al inicio',un:'',k:'Monedas al iniciar',v:l=>fmt(DULCE[l]+30),d:l=>`inicias con ${fmt(DULCE[l]+30)} monedas`,max:5,cost:l=>[1,2,4,8,16][l],ic:'auto'},
-  {id:'heredado',n:'Corral heredado',sn:'Corral heredado',info:'Espacios al inicio',un:' espacios',k:'Espacios al iniciar',v:l=>SIZES[l],d:l=>`inicias con ${SIZES[l]} espacios`,max:2,cost:l=>[2,5][l],ic:'yard'},
+  {id:'dulce',n:'Comienzo dulce',sn:'Comienzo dulce',info:'Al inicio',un:' monedas',k:'Monedas al iniciar',v:l=>fmt(DULCE[l]+30),d:l=>`inicias con ${fmt(DULCE[l]+30)} monedas`,max:5,cost:l=>[1,2,4,8,16][l],ic:'auto'},
+  {id:'heredado',n:'Corral heredado',sn:'Corral heredado',info:'Espacios al inicio',un:'',k:'Espacios al iniciar',v:l=>SIZES[l],d:l=>`inicias con ${SIZES[l]} espacios`,max:2,cost:l=>[2,5][l],ic:'yard'},
   {id:'canasto',n:'Canasto eterno',sn:'Canasto eterno',info:'Canasto al inicio',un:'',k:'Recolector al iniciar',v:l=>l?'sí':'no',d:l=>l?'recolector desde el inicio':'sin recolector al inicio',max:1,cost:()=>2,ic:'auto'},
-  {id:'bienvenida',n:'Sobre de bienvenida',sn:'Sobre bienvenida',info:'Dorados al inicio',un:' Dorados',k:'Dorados al iniciar',v:l=>l,d:l=>`${l} Dorado${l===1?'':'s'} gratis al iniciar`,max:3,cost:l=>[2,4,8][l],ic:'deliv'}
+  {id:'bienvenida',n:'Sobre de bienvenida',sn:'Sobre bienvenida',info:'Dorados al inicio',un:'',k:'Dorados al iniciar',v:l=>l,d:l=>`${l} Dorado${l===1?'':'s'} gratis al iniciar`,max:3,cost:l=>[2,4,8][l],ic:'deliv'},
+  {id:'patita',n:'Patita mágica',sn:'Patita mágica',info:'Fusiona perritos sola',un:'',k:'Patita',v:l=>l?`cada ${PAW_T[l]} s`:'apagada',d:l=>`fusiona sola cada ${PAW_T[l]} s`,max:5,cost:l=>[3,5,8,12,18][l],ic:'luck',wide:1}
 ];
-const DULCE=[0,1000,10000,100000,1e6,1e7];
+const DULCE=[0,1000,10000,100000,1e6,1e7], PAW_T=[0,6,4,2.5,1.2,.6];
 let chefMsg='';
 const CHEF_LINES=['¡Bienvenido a la Pastelería!','Cada Cumpleañero me trae una vela.','Mis recetas duran para siempre.','¿Qué te preparo hoy?'];
 function chefLine(){
@@ -1242,7 +1281,7 @@ function pastHTML(){
   return `<div class="bakery"><div class="stand"><div class="chef" id="chef"><img src="${IMGURL['oficios-2']}" alt=""></div><img class="standimg" src="${PACKURL.STAND}" alt="Pastelería"><div class="sign">${VELA}<b>${S.velas||0}</b></div></div>
     <div class="bk-side"><div class="bubble">${esc(chefLine())}</div><div class="bk-total">${VELA}${S.velasTotal||0} velas juntadas${cu?` · ${cu} Cumpleañero${cu>1?'s':''} en tu corral`:''}<br>Son para siempre: no se pierden en el concurso</div></div></div>
     <div class="menu">`+PAST.map(u=>{const l=pl(u.id),max=l>=u.max,c=max?0:u.cost(l);
-    return `<div class="mc${max?' max':''}"><div><b>${u.sn}</b><small>${u.info}</small>${u.max>1?`<small class="val">${u.v(l)}${u.un}</small>`:''}</div>
+    return `<div class="mc${max?' max':''}${u.wide?' wide':''}"><div><b>${u.sn}</b><small>${u.info}${u.max>1?` · <em>${u.v(l)}${u.un}</em>`:''}</small></div>
       <button class="buy vbuy${max?' max':''}${!max&&(S.velas||0)<c?' off':''}" data-past="${u.id}">${max?'Completo':`${VELA} ${c}`}<span class="q">${u.max>1?` Nv ${l}/${u.max}`:''}</span></button></div>`}).join('')+'</div>';
 }
 
@@ -1303,6 +1342,7 @@ $('ups').addEventListener('click',e=>{
     S.velas-=c;S.past=S.past||{};S.past[u.id]=l+1;sfx('Unlock');
     if(u.id==='heredado'&&lv('yard')<S.past.heredado){S.up.yard=S.past.heredado;fixCorrals();renderGrid()}
     if(u.id==='canasto'&&!lv('auto')){S.up.auto=1;renderGrid()}
+    if(u.id==='patita'){S.pawOff=false;pawRender()}
     chefMsg=`¡Marchando: ${u.n.toLowerCase()}! ${u.d(l+1).charAt(0).toUpperCase()+u.d(l+1).slice(1)}.`;
     renderShop();renderHud();save();const ch=$('chef');if(ch){ch.classList.remove('hop');void ch.offsetWidth;ch.classList.add('hop')}
     setTimeout(()=>{chefMsg=''},6000);return}
@@ -1325,7 +1365,7 @@ $('prestBtn').onclick=()=>{
   const ev=allPups().filter(p=>C(p.c).r===3).map(p=>({c:p.c,l:p.l,t:0,b:0}));
   const nC=allPups().filter(p=>p.c==='cumple').length;
   const fromRects=[];S.grid.forEach((p,i)=>{if(p&&p.c==='cumple'){const r=grid.children[i]&&grid.children[i].getBoundingClientRect();if(r)fromRects.push(r)}});
-  const keep={name:S.name,music:S.music,tips:S.tips,tut:S.tut,shiny:S.shiny,chainRew:S.chainRew,chainPend:S.chainPend,chestAt:S.chestAt,wkClaim:S.wkClaim,disc:S.disc,huesos:S.huesos+g,totalEarned:S.totalEarned,contests:S.contests+1,muted:S.muted,seenHelp:true,pendingMerges:S.pendingMerges,coopClaimed:S.coopClaimed,daily:S.daily,freeG:(S.freeG||0)+pl('bienvenida'),ach:S.ach,stats:S.stats,
+  const keep={name:S.name,pawOff:S.pawOff,music:S.music,tips:S.tips,tut:S.tut,shiny:S.shiny,chainRew:S.chainRew,chainPend:S.chainPend,chestAt:S.chestAt,wkClaim:S.wkClaim,disc:S.disc,huesos:S.huesos+g,totalEarned:S.totalEarned,contests:S.contests+1,muted:S.muted,seenHelp:true,pendingMerges:S.pendingMerges,coopClaimed:S.coopClaimed,daily:S.daily,freeG:(S.freeG||0)+pl('bienvenida'),ach:S.ach,stats:S.stats,
     velas:(S.velas||0)+nC,velasTotal:(S.velasTotal||0)+nC,past:S.past||{}};
   S=Object.assign(fresh(),keep);
   S.coins=30+DULCE[pl('dulce')];if(pl('heredado'))S.up.yard=pl('heredado');if(pl('canasto'))S.up.auto=1;
@@ -1408,6 +1448,10 @@ $('muteBtn').onclick=()=>{
   if(muted){muted=false;S.muted=false;initAudio();sfx('Unpause')}else{sfx('Pause');muted=true;S.muted=true}
   renderHud();save();musicSync();
 };
+/* ---------- Sin zoom en iPhone (Safari ignora user-scalable=no) ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 /* ---------- Música de fondo ---------- */
 const MUSIC=['musica1.mp3','musica2.mp3','musica3.mp3'],MUS_VOL=.32;
 let mus=null,musOrder=[],musFade=0,musReady=false;
@@ -1828,6 +1872,7 @@ function newsHTML(){
     <div class="nv-art row"><img src="${PACKURL.CHEST}" alt="" style="height:80px"><span class="medal">🥇</span></div>
     <p>Abre el cofre cada 4 horas. Y compite en el ranking semanal de fusiones: se reinicia cada lunes con premios para el top.</p></section>
   <div class="news-minor"><h4>Otros cambios</h4><ul>
+    <li><b>Patita mágica</b> en la Pastelería: fusiona perritos sola (se apaga con el botón 🐾).</li>
     <li>Sobre Dorado de premio al completar cada categoría del álbum, con una barra que te muestra cuál tienes más cerca.</li>
     <li>Tutorial guiado para jugadores nuevos.</li>
     <li>Música de fondo (se apaga en ⋯ → Opciones).</li>
