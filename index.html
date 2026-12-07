@@ -34,8 +34,17 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 </defs></svg>
 
 <style>
-.app{max-width:480px;margin:0 auto;padding:12px 14px 24px;display:flex;flex-direction:column;gap:12px;min-height:100svh}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.app{max-width:480px;margin:0 auto;height:100svh;display:flex;flex-direction:column;gap:6px;padding:8px 12px calc(var(--dockH,160px) + 6px)}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border-radius:18px;padding:6px 8px 6px 12px;box-shadow:0 3px 0 var(--line)}
+.wal{min-width:0}
+.top .coins{font-size:28px;gap:8px}.top .coin{width:24px;height:24px}
+.top .rate{text-align:left;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .rate b{display:inline;font-size:14px}
+.top .icon-btn{width:40px;height:40px;box-shadow:none;background:var(--bg)}
+.stage{flex:1;min-height:0;display:flex;overflow:auto;padding:2px 0 8px}
+.stage .yard{width:fit-content;max-width:100%;margin:auto}
+.grid{margin:0 auto}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(to top,var(--bg) 82%,transparent);padding:12px 12px calc(8px + env(safe-area-inset-bottom))}
+.dock-in{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .top h1{margin:0;font-size:20px;line-height:1.05;font-weight:700}
 .top h1 small{display:block;font:700 12px Nunito,sans-serif;color:var(--soft)}
 .icon-btn{width:44px;height:44px;border-radius:14px;background:var(--panel);display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
@@ -67,18 +76,15 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 </style>
 <main class="app">
 <header class="top">
-  <h1>Perritos en Sobres<small>Prototipo · arte provisional</small></h1>
+  <div class="wal"><div class="coins" id="coins"><svg class="coin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#D8962A"/><circle cx="15" cy="14" r="12" fill="#F5B83D"/><path d="M10 13.5c0-2 2-3 2.7-1.4.5-1.6 2.6-1.6 3.1 0 .7-1.6 2.7-.6 2.7 1.4 0 2.3-2.6 4.4-4.25 5.5-1.65-1.1-4.25-3.2-4.25-5.5z" fill="#FFF3C9"/></svg><span id="coinTxt">0</span></div><div class="rate"><b id="rateTxt">0/s</b> <span id="multTxt">producción</span></div></div>
   <div style="display:flex;gap:8px">
     <button class="icon-btn" id="helpBtn" aria-label="Cómo jugar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></svg></button>
     <button class="icon-btn" id="muteBtn" aria-label="Silenciar"></button>
     <button class="icon-btn" id="moreBtn" aria-label="Más opciones"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg></button>
   </div>
 </header>
-<button class="mstrip" id="misBtn"><svg viewBox="0 0 30 30" width="28" height="28"><rect x="4" y="6" width="22" height="20" rx="4" fill="#FF7A6B"/><rect x="4" y="6" width="22" height="7" rx="3" fill="#E85A4C"/><path d="M10 3v6M20 3v6" stroke="#6B3F1D" stroke-width="2.5" stroke-linecap="round"/><path d="M10 19l3.5 3L20 16" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="misTxt">Misiones diarias</span><span class="mstreak" id="misStreak"></span><span class="dot" id="misDot" hidden></span></button>
-<section class="wallet">
-  <div class="coins" id="coins"><svg class="coin" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#D8962A"/><circle cx="15" cy="14" r="12" fill="#F5B83D"/><path d="M10 13.5c0-2 2-3 2.7-1.4.5-1.6 2.6-1.6 3.1 0 .7-1.6 2.7-.6 2.7 1.4 0 2.3-2.6 4.4-4.25 5.5-1.65-1.1-4.25-3.2-4.25-5.5z" fill="#FFF3C9"/></svg><span id="coinTxt">0</span></div>
-  <div class="rate"><b id="rateTxt">0/s</b><span id="multTxt">producción</span></div>
-</section>
+
+
 
 <style>
 .yard{position:relative;border-radius:26px;padding:12px;background:var(--wood);box-shadow:0 6px 0 var(--wood2),inset 0 0 0 4px var(--wood2)}
@@ -98,10 +104,10 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .ytab small{font:700 11px Nunito,sans-serif;opacity:.85}
 .ytab.on{background:#FFF3E2;color:#6B3F1D}
 .ytab.hot{background:var(--gold);color:#4A2E08}
-.cell{position:relative;aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;touch-action:none}
+.cell{position:relative;aspect-ratio:1;min-height:0;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;touch-action:none}
 .cell.hot{background:rgba(255,255,255,.5);box-shadow:0 0 0 3px #fff inset}
 .cell.merge{background:rgba(255,226,122,.75);box-shadow:0 0 0 3px var(--gold) inset}
-.pup{width:100%;height:100%;display:grid;place-items:center;position:relative;cursor:grab}
+.pup{position:absolute;inset:0;display:grid;place-items:center;cursor:grab}
 .pup svg{width:96%;height:96%;overflow:visible;filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
 .pup.lift{opacity:.25}
 .pup.pet svg{animation:squish .35s}
@@ -122,28 +128,30 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
  display:flex;align-items:center;justify-content:center;gap:10px;font:600 18px Fredoka,sans-serif;z-index:40;transition:transform .2s;box-shadow:0 5px 0 #2E2424}
 .trash.show{transform:translate(-50%,0)}.trash.hot{background:var(--coral2)}
 </style>
-<section class="yard"><div class="ybar"><div class="ytabs" id="ytabs" hidden></div><button class="sortbtn" id="sortBtn" aria-label="Ordenar corral"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ordenar</button></div><div class="grid" id="grid" aria-label="Corral"></div></section>
+<div class="stage" id="stage"><section class="yard"><div class="ybar"><div class="ytabs" id="ytabs" hidden></div><button class="sortbtn" id="sortBtn" aria-label="Ordenar corral"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h10M4 18h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ordenar</button></div><div class="grid" id="grid" aria-label="Corral"></div></section></div>
 <div class="trash" id="trash"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 7h14l-1.2 13H6.2zM9 4h6l1 2H8z" fill="currentColor"/></svg><span id="trashTxt">Vender</span></div>
 
 <style>
 .packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pack{position:relative;border-radius:20px;padding:12px 10px 10px;color:#fff;text-align:left;display:flex;gap:10px;align-items:center;min-height:84px;
+.pack{position:relative;border-radius:18px;padding:8px 10px;color:#fff;text-align:left;display:flex;gap:8px;align-items:center;min-height:62px;
  background:linear-gradient(160deg,#B5D394,#86AE63);box-shadow:0 5px 0 #5E8443;color:#22401B;transition:transform .08s}
 .pack.gold{background:linear-gradient(160deg,#FFC94D,#E39A22);box-shadow:0 5px 0 #B87818;color:#4A2E08}
 .pack:active{transform:translateY(3px);box-shadow:0 2px 0 #5E8443}
 .pack.gold:active{box-shadow:0 2px 0 #B87818}
 .pack.off{filter:saturate(.35) brightness(.95)}
-.pack .mini{width:42px;height:62px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.pack b{display:block;font:600 17px/1.1 Fredoka,sans-serif}
+.pack .mini{width:30px;height:46px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.pack>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.pack b{display:block;font:600 15px/1.1 Fredoka,sans-serif;white-space:nowrap}
+.pack .sub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pack span{font-size:13px;opacity:.9}
-.pack .price{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:rgba(0,0,0,.18);border-radius:10px;padding:2px 8px;font:600 15px Fredoka,sans-serif;opacity:1}
+.pack .price{display:inline-flex;align-items:center;gap:4px;margin-top:3px;background:rgba(0,0,0,.18);border-radius:10px;padding:2px 8px;font:600 15px Fredoka,sans-serif;opacity:1}
 .pack .price svg{width:16px;height:16px}
-.free{position:absolute;top:-8px;right:8px;background:#fff;color:#3E6B2C;font:700 12px Fredoka,sans-serif;border-radius:9px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center}
-.album-btn{position:relative}.album-btn .dot{position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--panel)}
-.bar .album-btn{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:8px 4px;min-height:76px}
-.bar .album-btn svg{width:28px;height:28px}.bar .album-btn div{width:100%}
-.bar .album-btn b{font-size:16px}.bar .album-btn small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.free{position:absolute;top:-12px;right:8px;background:#fff;color:#3E6B2C;font:700 11px Fredoka,sans-serif;border-radius:9px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.album-btn{position:relative}.album-btn .dot{position:absolute;top:6px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--panel)}
+.bar .album-btn{flex-direction:column;justify-content:center;text-align:center;gap:1px;padding:6px 2px;min-height:58px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.bar .album-btn svg{width:24px;height:24px}.bar .album-btn div{width:100%}
+.bar .album-btn b{font-size:14px}.bar .album-btn small{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.top h1{font-size:18px}.top .icon-btn{width:40px;height:40px}}
 .album-btn{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:18px;padding:10px 14px;min-height:56px;box-shadow:0 4px 0 var(--line);text-align:left}
 .album-btn svg{width:30px;height:30px;flex:none}
@@ -152,19 +160,20 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .hint{font-size:13px;color:var(--soft);text-align:center;margin:0}
 .credit{font-size:12px;color:var(--soft);text-align:center;margin:auto 0 0}
 </style>
+<div class="dock" id="dock"><div class="dock-in">
 <section class="packs">
   <button class="pack" id="packN"><img class="mini" id="miniN" alt="">
-    <div><b>Sobre Normal</b><span id="subN">2 perritos</span><br><span class="price" id="priceN"></span></div></button>
+    <div><b>Sobre Normal</b><span class="sub" id="subN">2 perritos</span><span class="price" id="priceN"></span></div></button>
   <button class="pack gold" id="packG"><img class="mini" id="miniG" alt="">
-    <div><b>Sobre Dorado</b><span id="subG">3 · más raros</span><br><span class="price" id="priceG"></span></div></button>
+    <div><b>Sobre Dorado</b><span class="sub" id="subG">3 · más raros</span><span class="price" id="priceG"></span></div></button>
 </section>
 <section class="bar">
+  <button class="album-btn" id="misBtn"><svg viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="4" fill="#FF7A6B"/><rect x="4" y="6" width="22" height="7" rx="3" fill="#E85A4C"/><path d="M10 3v6M20 3v6" stroke="#6B3F1D" stroke-width="2.5" stroke-linecap="round"/><path d="M10 19l3.5 3L20 16" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Misiones</b><small id="misTxt">0/3</small></div><span class="dot" id="misDot" hidden></span></button>
   <button class="album-btn" id="albumBtn"><svg viewBox="0 0 30 30"><rect x="4" y="3" width="22" height="24" rx="4" fill="#7B5BC9"/><rect x="7" y="6" width="16" height="18" rx="2" fill="#EDE5FF"/><circle cx="15" cy="15" r="4" fill="#F3DDB3"/></svg><div><b>Álbum</b><small id="albumTxt">0/20</small></div></button>
   <button class="album-btn" id="shopBtn"><svg viewBox="0 0 30 30"><path d="M5 11h20l-2 15H7z" fill="#FF7A6B"/><path d="M10 11a5 5 0 0 1 10 0" stroke="#C9483C" stroke-width="2.5" fill="none"/><path d="M15 15v7M11.5 18.5h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Mejoras</b><small id="shopTxt">Tienda</small></div><span class="dot" id="shopDot" hidden></span></button>
   <button class="album-btn" id="onBtn"><svg viewBox="0 0 30 30"><circle cx="11" cy="11" r="5" fill="#7B5BC9"/><circle cx="20" cy="12" r="4" fill="#B9A3F0"/><path d="M2 25c1-6 5-8 9-8s8 2 9 8z" fill="#7B5BC9"/><path d="M17 24c.5-4 2.5-6 5-6 3 0 5 2 6 6z" fill="#B9A3F0"/></svg><div><b>Amigos</b><small id="onTxt">Online</small></div><span class="dot" id="onDot" hidden></span></button>
 </section>
-<p class="hint">Los perritos que brillan tienen pareja: arrástralos uno sobre otro para fusionarlos. Toca las monedas para recogerlas.</p>
-<p class="credit">Sonidos: Case Portman Audio · Cute &amp; Cozy UI SFX</p>
+</div></div>
 </main>
 
 <style>
@@ -297,6 +306,7 @@ details.done .up{background:var(--panel)}
     <li>En <b>Amigos</b>: agrega amigos con su código, visita sus corrales, acarícialos una vez al día, regálales perritos y suma fusiones a la meta semanal para ganar el disfraz de Navidad.</li>
     <li>Cuando juntes suficientes monedas, inscríbete en el <b>Concurso Canino</b>: reinicias la partida (menos el álbum) y ganas Huesos Dorados, que dan +10% de producción cada uno.</li>
   </ol>
+  <p style="font-size:12.5px">Sonidos: Case Portman Audio · Cute &amp; Cozy UI SFX.</p>
   <button class="btn" id="helpClose">¡Entendido!</button>
 </div></div>
 <style>
@@ -610,6 +620,7 @@ function renderGrid(){
   const auto=lv('auto')>0;
   const yt=$('ytabs');yt.hidden=S.corrals.length<2;
   const hasPair=g=>{const c={};return g.some(p=>{if(!p||C(p.c).r===4)return false;const k=p.c+'-'+p.l;c[k]=(c[k]||0)+1;return c[k]>1})};
+  requestAnimationFrame(fitYard);
   yt.innerHTML=S.corrals.map((g,k)=>`<button class="ytab${k===S.cur?' on':''}${k!==S.cur&&hasPair(g)?' pairs':''}" data-k="${k}">Corral ${k+1}<small>${g.filter(Boolean).length}/${g.length}</small></button>`).join('');
   const pc={};S.grid.forEach(p=>{if(p){const k=p.c+'-'+p.l;pc[k]=(pc[k]||0)+1}});
   $('grid').innerHTML=S.grid.map((p,i)=>{
@@ -715,6 +726,17 @@ $('packDone').onclick=()=>{
   document.querySelectorAll('.pup').forEach(e=>e.classList.add('pop'));
   if(S.grid.filter(Boolean).length<=2&&S.coins<priceN()&&!S.contests)setTimeout(()=>toast('Tus perritos producen monedas: ¡tócalas!'),600);
 };
+function fitYard(){
+  const st=$('stage'),g=$('grid');if(!st||!g)return;
+  const cols=sizeOf(S.cur)>16?5:4,rows=Math.ceil(S.grid.length/cols);
+  const yb=document.querySelector('.ybar'),ybH=yb?yb.offsetHeight+8:52;
+  const aw=st.clientWidth-24,ah=st.clientHeight-30-ybH,gap=6,pad=16;
+  let cell=Math.floor(Math.min((aw-pad-gap*(cols-1))/cols,(ah-pad-gap*(rows-1))/rows));
+  cell=Math.max(44,Math.min(cell,118));
+  g.style.width=(cell*cols+gap*(cols-1)+pad)+'px';
+}
+const layoutRO=new ResizeObserver(()=>{document.documentElement.style.setProperty('--dockH',$('dock').offsetHeight+'px');fitYard()});
+layoutRO.observe($('stage'));layoutRO.observe($('dock'));
 $('sortBtn').onclick=()=>{
   const ord=c=>COST.findIndex(x=>x.id===c);
   const items=S.grid.filter(Boolean).sort((a,b)=>ord(a.c)-ord(b.c)||b.l-a.l);
@@ -1348,8 +1370,7 @@ function misClaimable(){const D=S.daily;if(!D||!D.list)return false;return !D.lo
 function renderMisStrip(){
   const D=S.daily;if(!D||!D.list)return;
   const done=D.list.filter(m=>m.prog>=m.goal).length;
-  $('misTxt').textContent=`Misiones diarias · ${done}/3`;
-  $('misStreak').textContent=`Racha ${D.streak} día${D.streak>1?'s':''}`;
+  $('misTxt').textContent=`${done}/3 · racha ${D.streak}`;
   $('misDot').hidden=!misClaimable();
 }
 function renderMis(full=true){
