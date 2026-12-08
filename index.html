@@ -1410,11 +1410,13 @@ function pawPair(){
   for(let a=0;a<g.length;a++){if(!g[a])continue;for(let b=a+1;b<g.length;b++){if(canMerge(g[a],g[b])&&(!best||g[a].l<g[best[0]].l))best=[a,b]}}
   return best;
 }
+// nivel máximo: busca en otros corrales la pareja de un perrito del corral objetivo
+function pawPull(tk){const g=S.corrals[tk];let best=null;for(let a=0;a<g.length;a++){const p=g[a];if(!p||C(p.c).r===4)continue;for(let k=0;k<S.corrals.length;k++){if(k===tk)continue;const h=S.corrals[k];for(let b=0;b<h.length;b++)if(canMerge(p,h[b])&&(!best||p.l<g[best[0]].l))best=[a,b,k]}}return best}
 function pawTarget(){const k=S.pawK;return (typeof k==='number'&&k>=0&&k<S.corrals.length)?k:S.cur}
 function pawPairIn(g){let best=null;for(let a=0;a<g.length;a++){if(!g[a])continue;for(let b=a+1;b<g.length;b++){if(canMerge(g[a],g[b])&&(!best||g[a].l<g[best[0]].l))best=[a,b]}}return best}
-function bgMerge(k,from,to){
-  const g=S.corrals[k],p=g[to],a=g[from],leg=p.l>=4,nc=leg?'cumple':p.c,nl=leg?1:p.l+1,sh=!!(p.s||a.s);
-  g[from]=null;g[to]={c:nc,l:nl,t:0,b:(p.b||0)+(a.b||0),...(sh?{s:1}:{})};S.pendingMerges=(S.pendingMerges||0)+1;
+function bgMerge(k,from,to,kf){
+  const g=S.corrals[k],gf=S.corrals[kf==null?k:kf],p=g[to],a=gf[from],leg=p.l>=4,nc=leg?'cumple':p.c,nl=leg?1:p.l+1,sh=!!(p.s||a.s);
+  gf[from]=null;g[to]={c:nc,l:nl,t:0,b:(p.b||0)+(a.b||0),...(sh?{s:1}:{})};S.pendingMerges=(S.pendingMerges||0)+1;
   mprog('merge');if(nl>=3||leg)mprog('merge3');
   const isNew=discover(nc,nl);if(sh)shinyFound(nc,nl);
   if(isNew){const i=newQueue.findIndex(q=>q[0]===nc&&q[1]===nl);if(i>=0)newQueue.splice(i,1);sfx('Card_Registered');toast(`🐾 En el Corral ${k+1}: ¡${C(nc).names[nl-1]}!`,null)}
@@ -1424,9 +1426,11 @@ function bgMerge(k,from,to){
 }
 function pawStep(){
   const l=pl('patita');pawT=setTimeout(pawStep,Math.max(300,(PAW_T[l]||6)*1000));
-  if(!pawOn()||pawBusy||drag||document.hidden||tutActive()||document.querySelector('.ov.show,.start.show,#newsOv.show')){if(!pawOn())pawHide();return}
-  const tk=pawTarget();if(tk!==S.cur){pawHide();const q=pawPairIn(S.corrals[tk]);if(q)bgMerge(tk,q[0],q[1]);return}
-  const pr=pawPair();if(!pr){pawHide();return}
+  if(!pawOn()||pawBusy||drag||tutActive()||$('startOv').classList.contains('show')){if(!pawOn())pawHide();return}
+  const tk=pawTarget(),silent=tk!==S.cur||document.hidden||document.querySelector('.ov.show,#newsOv.show');
+  const pr=pawPairIn(S.corrals[tk]);
+  if(!pr){pawHide();const x=l>=5&&pawPull(tk);if(x){bgMerge(tk,x[1],x[0],x[2]);toast(`🐾 Trajo un perrito del Corral ${x[2]+1}`,null)}return}
+  if(silent){pawHide();bgMerge(tk,pr[0],pr[1]);return}
   const [a,b]=pr,A=grid.children[a],B=grid.children[b];if(!A||!B)return;
   if(!pawEl){pawEl=document.createElement('div');pawEl.className='pawc';pawEl.innerHTML=`<img src="${PACKURL.HAND}" alt="">`;document.body.appendChild(pawEl)}
   const t=Math.min(.45,(PAW_T[l]||6)*.35),ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect();
@@ -1482,7 +1486,7 @@ function pachSetup(){
   const ar=$('pachAim').getBoundingClientRect(),rr=$('pachRail').getBoundingClientRect();
   PB.y0=rr.top+rr.height/2-r.top;const lh=Math.min(PB.H*.24,PB.W/7*1.15);$('pachLanes').style.height=lh+'px';PB.lane=PB.H-lh+4;
   const top=ar.bottom-r.top+16,bot=PB.lane-PB.R*1.6,gx=PB.W/8,rows=Math.max(5,Math.min(11,Math.floor((bot-top)/(PB.R*2.9))+1));
-  PB.pegs=[];for(let j=0;j<rows;j++){const y=top+(bot-top)*j/(rows-1),odd=j%2,n=odd?7:8;for(let i=0;i<n;i++){const x=gx*(i+(odd?1:.5));if(x>8&&x<PB.W-8)PB.pegs.push({x,y,h:0})}}
+  const edge=PB.R*2+Math.max(5,PB.R*.72)*.8+2;PB.pegs=[];for(let j=0;j<rows;j++){const y=top+(bot-top)*j/(rows-1),odd=j%2,n=odd?7:8;for(let i=0;i<n;i++){const x=gx*(i+(odd?1:.5));if(x>edge&&x<PB.W-edge)PB.pegs.push({x,y,h:0})}}
   $('pachSlots').innerHTML=PSLOT.map((p,i)=>`<span class="${p.c}" data-i="${i}" style="--c:var(--pz-card_${p.k})"><img src="${PACKURL['PZ_ic_'+p.k]}" alt="">${p.t}</span>`).join('');
   $('pachLanes').innerHTML=PSLOT.map(p=>`<span style="--l:var(--pz-lane_${p.k})"><i><img src="${PACKURL.PZ_mark}" alt=""></i></span>`).join('');
   pachAimSet(PB.ai);
@@ -1497,9 +1501,14 @@ function pachDraw(){
 function pachLoop(t){
   const dt=Math.min(.033,(t-PB.last)/1000||0);PB.last=t;const {W,H,R}=PB,G=1100,pm=R+Math.max(5,R*.72)*.8;
   for(let st=0;st<3;st++){const h=dt/3;
-    for(const b of PB.balls){if(b.done)continue;b.vy+=G*h;b.x+=b.vx*h;b.y+=b.vy*h;b.r+=b.vx*h*.05;
+    for(const b of PB.balls){if(b.done)continue;b.vy+=G*h;b.x+=b.vx*h;b.y+=b.vy*h;b.r+=b.vx*h*.05;b.age=(b.age||0)+h;
       if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.6}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.6}
-      for(const p of PB.pegs){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<pm&&d>0){const nx=dx/d,ny=dy/d;b.x=p.x+nx*pm;b.y=p.y+ny*pm;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny;b.vx+=(Math.random()-.5)*60;p.h=1;if(!b.lastPeg||b.lastPeg!==p){b.lastPeg=p;sfx('Dialogue_Blip')}}}}
+      // anti-atasco: si no baja en medio segundo, empujón hacia el centro y atraviesa clavijas un instante
+      if(b.sy===undefined||b.y>b.sy+1.5){b.sy=b.y;b.st=0}else b.st+=h;
+      if(b.st>.45){const dir=b.x<W*.5?1:b.x>W*.5?-1:(Math.random()<.5?-1:1);b.vx=dir*(80+Math.random()*70);b.vy=Math.max(b.vy,120);b.ghost=.18;b.st=0;b.sy=b.y}
+      if(b.ghost>0)b.ghost-=h;
+      else for(const p of PB.pegs){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);if(d<pm&&d>0){const nx=dx/d,ny=dy/d;b.x=p.x+nx*pm;b.y=p.y+ny*pm;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=1.55*vn*nx;b.vy-=1.55*vn*ny;b.vx+=(Math.random()-.5)*60;if(Math.abs(nx)<.2)b.vx+=(Math.random()<.5?-1:1)*(40+Math.random()*40);p.h=1;if(!b.lastPeg||b.lastPeg!==p){b.lastPeg=p;sfx('Dialogue_Blip')}}}}
+      if(b.age>12&&b.y<=PB.lane){b.y=PB.lane+1;b.vy=Math.max(b.vy,200)}
       if(b.y>PB.lane){const i=Math.max(0,Math.min(6,Math.floor(b.x/(W/7))));b.vx*=.9;if(b.y>H-R-8){b.done=true;pachPrize(i)}else{const lx=W*i/7,rx=W*(i+1)/7;if(b.x<lx+R){b.x=lx+R;b.vx=Math.abs(b.vx)*.4}if(b.x>rx-R){b.x=rx-R;b.vx=-Math.abs(b.vx)*.4}}}
     }}
   PB.balls=PB.balls.filter(b=>!b.done);pachDraw();
@@ -1723,7 +1732,7 @@ const PAST=[
   {id:'heredado',n:'Corral heredado',sn:'Corral heredado',info:'Espacios al inicio',un:'',k:'Espacios al iniciar',v:l=>SIZES[l],d:l=>`inicias con ${SIZES[l]} espacios`,max:2,cost:l=>[2,5][l],ic:'yard'},
   {id:'canasto',n:'Canasto eterno',sn:'Canasto eterno',info:'Canasto al inicio',un:'',k:'Recolector al iniciar',v:l=>l?'sí':'no',d:l=>l?'recolector desde el inicio':'sin recolector al inicio',max:1,cost:()=>2,ic:'auto'},
   {id:'bienvenida',n:'Sobre de bienvenida',sn:'Sobre bienvenida',info:'Dorados al inicio',un:'',k:'Dorados al iniciar',v:l=>l,d:l=>`${l} Dorado${l===1?'':'s'} gratis al iniciar`,max:3,cost:l=>[2,4,8][l],ic:'deliv'},
-  {id:'patita',n:'Patita mágica',sn:'Patita mágica',info:'Fusiona perritos sola',un:'',k:'Patita',v:l=>l?`cada ${PAW_T[l]} s`:'apagada',d:l=>`fusiona sola cada ${PAW_T[l]} s`,max:5,cost:l=>[3,5,8,12,18][l],ic:'luck',wide:1}
+  {id:'patita',n:'Patita mágica',sn:'Patita mágica',info:'Fusiona perritos sola',un:'',k:'Patita',v:l=>l?`cada ${PAW_T[l]} s`:'apagada',d:l=>`fusiona sola cada ${PAW_T[l]} s`+(l>=5?' · trae perritos de otros corrales':''),max:5,cost:l=>[3,5,8,12,18][l],ic:'luck',wide:1}
 ];
 const DULCE=[0,1000,10000,100000,1e6,1e7], PAW_T=[0,6,4,2.5,1.2,.6];
 let chefMsg='';
@@ -2388,7 +2397,7 @@ function newsHTML(){
     <p>Desliza a la derecha: pachinko. Desliza a la izquierda: Mi perrito.</p></section>
   <div class="news-minor"><h4>Otros cambios</h4><ul>
     <li>Nueva animación al abrir sobres.</li>
-    <li>Patita mágica por corral.</li>
+    <li>Patita mágica al máximo trae perritos de otros corrales.</li>
     <li>Modo oscuro en ⚙️.</li>
   </ul></div>`;
 }
