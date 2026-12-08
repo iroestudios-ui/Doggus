@@ -373,6 +373,7 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .bk-total .vela{height:19px;width:auto;vertical-align:-5px;margin:-2px 1px -2px 0}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .mc{background:#FFF3F6;border:2px solid #FFD6E2;border-radius:14px;padding:5px 7px 6px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;color:#3B2A2A}
+.mc.wide small{white-space:normal}
 .mc small em{font-style:normal;font-weight:800;color:#7A2E48}
 .mc>svg{width:26px;height:26px}
 .mc b{font:600 14px/1.1 Fredoka,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1020,9 +1021,13 @@ const priceN=()=>Math.round(15*Math.pow(1.13,S.nN));
 const priceG=()=>Math.round(120*Math.pow(1.16,S.nG));
 const unitCost=(u,l)=>Math.round(u.base*Math.pow(u.g,l)*(u.max>5&&l>10?Math.pow(1.12,l-10):1));
 const upCost=u=>unitCost(u,lv(u.id));
-const contestBase=()=>1e5*Math.pow(2.5,S.contests||0);
-const gainH=()=>Math.floor(3*Math.sqrt(S.runEarned/contestBase()));
-const needFor=n=>Math.ceil(Math.pow(n/3,2)*contestBase());
+// Huesos según monedas ganadas en toda la historia: da lo mismo cuántas veces concurses
+const H_K=5.5,hFor=E=>Math.floor(H_K*Math.cbrt(Math.max(0,E)/1e6)+1e-9);
+const coinsForH=n=>Math.ceil(Math.pow(n/H_K,3)*1e6);
+function hCfix(){if(typeof S.hC==='number')return;let a;try{a=ACH.filter(x=>x.r&&x.r.k==='H'&&S.ach&&S.ach[x.id]==='c').reduce((t,x)=>t+x.r.n,0)}catch(e){return}S.hC=Math.max(0,(S.hT||0)-a)}
+const hCnow=()=>{hCfix();return typeof S.hC==='number'?S.hC:(S.hT||0)};
+const gainH=()=>Math.max(0,hFor(S.totalEarned||0)-hCnow());
+const needFor=n=>coinsForH(hCnow()+n);
 let NOSAVE=false;
 const snap=()=>{const ser=g=>g.map(p=>p&&(p.s?{c:p.c,l:p.l,s:1}:{c:p.c,l:p.l}));return{...S,grid:ser(S.corrals[0]),corrals:S.corrals.map(ser)}};
 function save(){if(NOSAVE)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch(e){}}
@@ -1525,7 +1530,7 @@ function pachPrize(i){
   else if(p.k==='v'){S.velas=(S.velas||0)+3;S.velasTotal=(S.velasTotal||0)+3;txt='+3 velas';sfx('Purchase')}
   else{const a=giveAcc(p.k==='r'?1:0)||giveAcc(p.k==='r'?0:1);
     if(a){txt=`¡${a.n}!`;sfx('Pack_Shine');if(navigator.vibrate)try{navigator.vibrate([20,30,40])}catch(e){}
-      if(a.r===1)setTimeout(()=>showReward({title:'¡Accesorio raro!',sub:a.n,art:`<div style="width:150px">${avaHTML({...S.ava,[a.s]:a.id})}</div>`,lines:['Póntelo en Mi perrito: desliza a la izquierda'],btn:'¡Genial!'}),300)}
+      if(a.r===1)setTimeout(()=>showReward({title:'¡Accesorio raro!',sub:a.n,art:`<div style="width:150px">${avaHTML({...S.ava,[a.s]:a.id})}</div>`,lines:[],btn:'¡Genial!'}),300)}
     else{S.velas=(S.velas||0)+5;S.velasTotal=(S.velasTotal||0)+5;txt='Ya tienes todos · +5 velas';sfx('Purchase')}}
   S.stats=S.stats||{};S.stats.pach=(S.stats.pach||0)+1;
   const cr=$('pachCv').getBoundingClientRect();floatTxt(cr.left+cr.width*(i+.5)/7-30,cr.top+PB.lane-30,txt,'#FFE27A');
@@ -1586,7 +1591,7 @@ let rewCb=null;
 function showReward(o){
   $('rewTitle').textContent=o.title;$('rewSub').textContent=o.sub||'';$('rewSub').hidden=!o.sub;
   $('rewArt').className='art'+(o.sh?' sh':'');$('rewArt').innerHTML=o.art||'';
-  $('rewLines').innerHTML=(o.lines||[]).map(t=>`<span>${t}</span>`).join('');
+  $('rewLines').innerHTML=(o.lines||[]).map(t=>`<span>${t}</span>`).join('');$('rewLines').hidden=!(o.lines||[]).length;
   $('rewOk').textContent=o.btn||'¡Recibir!';rewCb=o.ok||null;openOv('rewOv');sfx('Success');
 }
 $('rewOk').onclick=()=>{closeOv('rewOv');sfx('Purchase');const r=$('rewOk').getBoundingClientRect();mergeFx(r.left+r.width/2,r.top-40,90,4,true);const cb=rewCb;rewCb=null;if(cb)cb();renderHud();save()};
@@ -1732,7 +1737,7 @@ const PAST=[
   {id:'heredado',n:'Corral heredado',sn:'Corral heredado',info:'Espacios al inicio',un:'',k:'Espacios al iniciar',v:l=>SIZES[l],d:l=>`inicias con ${SIZES[l]} espacios`,max:2,cost:l=>[2,5][l],ic:'yard'},
   {id:'canasto',n:'Canasto eterno',sn:'Canasto eterno',info:'Canasto al inicio',un:'',k:'Recolector al iniciar',v:l=>l?'sí':'no',d:l=>l?'recolector desde el inicio':'sin recolector al inicio',max:1,cost:()=>2,ic:'auto'},
   {id:'bienvenida',n:'Sobre de bienvenida',sn:'Sobre bienvenida',info:'Dorados al inicio',un:'',k:'Dorados al iniciar',v:l=>l,d:l=>`${l} Dorado${l===1?'':'s'} gratis al iniciar`,max:3,cost:l=>[2,4,8][l],ic:'deliv'},
-  {id:'patita',n:'Patita mágica',sn:'Patita mágica',info:'Fusiona perritos sola',un:'',k:'Patita',v:l=>l?`cada ${PAW_T[l]} s`:'apagada',d:l=>`fusiona sola cada ${PAW_T[l]} s`+(l>=5?' · trae perritos de otros corrales':''),max:5,cost:l=>[3,5,8,12,18][l],ic:'luck',wide:1}
+  {id:'patita',n:'Patita mágica',sn:'Patita mágica',info:'Fusiona sola',un:'',k:'Patita',v:l=>l?`cada ${PAW_T[l]}\u00a0s`+(l>=5?' · entre\u00a0corrales':''):'apagada',d:l=>`fusiona sola cada ${PAW_T[l]} s`+(l>=5?' · trae perritos de otros corrales':''),max:5,cost:l=>[3,5,8,12,18][l],ic:'luck',wide:1}
 ];
 const DULCE=[0,1000,10000,100000,1e6,1e7], PAW_T=[0,6,4,2.5,1.2,.6];
 let chefMsg='';
@@ -1794,11 +1799,11 @@ function refreshShop(){
     const c1=costN(u,1);if(S.coins>=c1&&c1<bestC){bestC=c1;best=row}
   });
   document.querySelectorAll('#ups .up[data-id]').forEach(row=>{row.classList.toggle('best',row===best);const t=row.querySelector('.tag');if(t)t.hidden=row!==best});
-  const g=gainH(),pb=$('prestBtn'),nxt=needFor(g+1),prv=g>0?needFor(g):0;
-  $('prestInfo').innerHTML=`Empiezas una ronda nueva y ganas <b>Huesos Dorados</b>: cada uno da +10% de monedas para siempre. Conservas tu álbum, tus perritos de evento y la Pastelería. Cada Cumpleañero se vuelve 1 vela${(()=>{const n=allPups().filter(p=>p.c==='cumple').length;return n?` (tienes ${n})`:''})()}.<br><small>Concurso N° ${(S.contests||0)+1} · cada uno pide más monedas que el anterior · tienes ${S.huesos} hueso${S.huesos===1?'':'s'} para el pachinko</small>`;
-  $('prestBar').style.width=Math.min(100,(S.runEarned-prv)/Math.max(1,nxt-prv)*100)+'%';
-  $('prestNext').textContent=`Llevas ${fmt(S.runEarned)} monedas ganadas · siguiente hueso a las ${fmt(nxt)}`;
-  if(pb.dataset.armed!=='1')pb.textContent=g>0?`Inscribirse (+${g} hueso${g>1?'s':''})`:`Necesitas ${fmt(needFor(1))} monedas ganadas`;
+  const g=gainH(),pb=$('prestBtn'),nxt=needFor(g+1),prv=Math.max(needFor(g),0);
+  $('prestInfo').innerHTML=`Empiezas una ronda nueva y ganas <b>Huesos Dorados</b>: cada uno da +10% de monedas para siempre. Conservas tu álbum, tus perritos de evento y la Pastelería. Cada Cumpleañero se vuelve 1 vela${(()=>{const n=allPups().filter(p=>p.c==='cumple').length;return n?` (tienes ${n})`:''})()}.<br><small>Concurso N° ${(S.contests||0)+1} · tienes ${S.huesos} hueso${S.huesos===1?'':'s'} para el pachinko</small>`;
+  const E=S.totalEarned||0;$('prestBar').style.width=Math.max(0,Math.min(100,(E-prv)/Math.max(1,nxt-prv)*100))+'%';
+  $('prestNext').textContent=`Monedas totales: ${fmt(E)} · siguiente hueso a las ${fmt(nxt)}`;
+  if(pb.dataset.armed!=='1')pb.textContent=g>0?`Inscribirse (+${g} hueso${g>1?'s':''})`:`Faltan ${fmt(needFor(1)-E)} monedas`;
   pb.classList.toggle('off',g<1);
   const ct=$('shopTabs').querySelector('[data-t="prest"]');if(ct)ct.classList.toggle('hot',g>0);
 }
@@ -1828,13 +1833,13 @@ $('ups').addEventListener('click',e=>{
 });
 $('prestBtn').onclick=()=>{
   const g=gainH(),pb=$('prestBtn');
-  if(g<1){toast(`Gana ${fmt(needFor(1)-S.runEarned)} monedas más para inscribirte`,'Warning');return}
+  if(g<1){toast(`Gana ${fmt(needFor(1)-(S.totalEarned||0))} monedas más para inscribirte`,'Warning');return}
   if(pb.dataset.armed!=='1'){pb.dataset.armed='1';pb.textContent='Toca otra vez para confirmar';sfx('Warning');setTimeout(()=>{pb.dataset.armed='';refreshShop()},3000);return}
   pb.dataset.armed='';
   const ev=allPups().filter(p=>C(p.c).r===3).map(p=>({c:p.c,l:p.l,t:0,b:0}));
   const nC=allPups().filter(p=>p.c==='cumple').length;
   const fromRects=[];S.grid.forEach((p,i)=>{if(p&&p.c==='cumple'){const r=grid.children[i]&&grid.children[i].getBoundingClientRect();if(r)fromRects.push(r)}});
-  const keep={name:S.name,theme:S.theme,pawOff:S.pawOff,pawK:S.pawK,music:S.music,tips:S.tips,tut:S.tut,shiny:S.shiny,chainRew:S.chainRew,chainPend:S.chainPend,chestAt:S.chestAt,wkClaim:S.wkClaim,disc:S.disc,huesos:S.huesos+g,hT:(S.hT||0)+g,accs:S.accs,ava:S.ava,totalEarned:S.totalEarned,contests:S.contests+1,muted:S.muted,seenHelp:true,pendingMerges:S.pendingMerges,coopClaimed:S.coopClaimed,daily:S.daily,freeG:(S.freeG||0)+pl('bienvenida'),ach:S.ach,stats:S.stats,
+  const keep={name:S.name,theme:S.theme,pawOff:S.pawOff,pawK:S.pawK,music:S.music,tips:S.tips,tut:S.tut,shiny:S.shiny,chainRew:S.chainRew,chainPend:S.chainPend,chestAt:S.chestAt,wkClaim:S.wkClaim,disc:S.disc,huesos:S.huesos+g,hT:(S.hT||0)+g,hC:hCnow()+g,accs:S.accs,ava:S.ava,totalEarned:S.totalEarned,contests:S.contests+1,muted:S.muted,seenHelp:true,pendingMerges:S.pendingMerges,coopClaimed:S.coopClaimed,daily:S.daily,freeG:(S.freeG||0)+pl('bienvenida'),ach:S.ach,stats:S.stats,
     velas:(S.velas||0)+nC,velasTotal:(S.velasTotal||0)+nC,past:S.past||{}};
   S=Object.assign(fresh(),keep);
   S.coins=30+DULCE[pl('dulce')];if(pl('heredado'))S.up.yard=pl('heredado');if(pl('canasto'))S.up.auto=1;
@@ -2380,7 +2385,7 @@ if(AUTH_ERR){
 }
 {const t=sessionStorage.getItem('perritos-toast');if(t){sessionStorage.removeItem('perritos-toast');setTimeout(()=>toast(t,'Success'),700)}}
 /* ---------- Novedades ---------- */
-const GAME_VER=8;
+const GAME_VER=9;
 // [cadena, nivel, left%, top%, ancho%, giro°, z] — montón orgánico: atrás más chicos y en silueta, adelante con color.
 const PILE=[
   ['videojuegos',4,36,0,22,-4,1,1],['series',4,56,4,21,8,2,1],['videojuegos',3,16,10,22,-11,3,1],['series',3,68,16,24,12,4,1],
@@ -2388,7 +2393,9 @@ const PILE=[
 ];
 function newsHTML(){
   const pile=PILE.map(([c,l,x,y,w,r,z,sil])=>`<div class="pp${sil?' sil':''}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${r}deg);z-index:${z}">${dog(c,l)}</div>`).join('');
-  return `<section class="news-sec sec-pups"><span class="lbl">NUEVOS PERRITOS</span><h3>¡Series y videojuegos!</h3>
+  return `<section class="news-sec sec-more"><span class="lbl">CAMBIO</span><h3>Concurso más justo</h3>
+    <p>Los huesos ahora dependen de tus monedas totales, no de cuántos concursos hagas. Revisa si tienes huesos por cobrar.</p></section>
+  <section class="news-sec sec-pups"><span class="lbl">NUEVOS PERRITOS</span><h3>¡Series y videojuegos!</h3>
     <div class="pile">${pile}<span class="q" style="left:40%;top:0%">?</span><span class="q" style="left:76%;top:8%;animation-delay:.4s">?</span><span class="q" style="left:16%;top:6%;animation-delay:.8s">?</span></div>
     <div class="chips"><span class="rare">Series · rara</span><span class="rare">Videojuegos · rara</span></div>
     <p>8 perritos nuevos en los sobres.</p></section>
