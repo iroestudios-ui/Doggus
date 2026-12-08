@@ -142,7 +142,7 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .ytab small{font:700 11px Nunito,sans-serif;opacity:.85}
 .ytab.on{background:#FFF3E2;color:#6B3F1D}
 .ytab.hot{background:var(--gold);color:#4A2E08}
-.cell{position:relative;aspect-ratio:1;min-height:0;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;touch-action:none}
+.cell{position:relative;aspect-ratio:1;min-height:0;border-radius:14px;background:var(--cellbg,rgba(255,255,255,.14));display:grid;place-items:center;touch-action:none}
 .cell.hot{background:rgba(255,255,255,.5);box-shadow:0 0 0 3px #fff inset}
 .cell.merge{background:rgba(255,226,122,.75);box-shadow:0 0 0 3px var(--gold) inset}
 .pup{position:absolute;inset:0;display:grid;place-items:center;cursor:grab}
@@ -1559,7 +1559,7 @@ const ACOL=[['Original','',''],['Rojo','#E2574C','sepia(1) saturate(5) hue-rotat
 {const ids=new Set(ACC.map(c=>c.id));S.accs=S.accs.filter(x=>ids.has(x));for(const k of ['hat','face','body','acc'])if(S.ava[k]&&!ids.has(S.ava[k])){delete S.ava[k];delete S.ava[k+'C']}}
 function colF(a,ci){const c=ACOL[ci|0];if(!c||!c[2])return '';return (ci===10?'':`brightness(${Math.min(2.6,Math.max(.8,.5/(a.lum||.5))).toFixed(2)}) `)+c[2]}
 const ACCI=id=>ACC.find(a=>a.id===id);
-const WORLDS=[{id:'barrio',n:'Barrio',ic:'🏘️',req:0,ban:'BAN_barrio'},{id:'playa',n:'Playa',ic:'🏖️',req:100,room:'playa',ban:'BAN_playa'},{id:'nieve',n:'Nieve',ic:'❄️',req:150,room:'nieve',ban:'BAN_nieve'}];
+const WORLDS=[{id:'barrio',n:'Barrio',ic:'🏘️',req:0,ban:'BAN_barrio'},{id:'playa',n:'Playa',ic:'🏖️',req:100,room:'playa',ban:'BAN_playa',yard:{grass:'#F7E0BE',grass2:'#EFD2A6',wood:'#7CC6D0',wood2:'#57A5B1',cell:'rgba(255,255,255,.3)'}},{id:'nieve',n:'Nieve',ic:'❄️',req:150,room:'nieve',ban:'BAN_nieve',yard:{grass:'#EEF1FC',grass2:'#E0E5F7',wood:'#A7B3E0',wood2:'#8390C4',cell:'rgba(130,145,205,.16)'}}];
 const worldOf=i=>WORLDS[Math.max(0,Math.min(WORLDS.length-1,i|0))];
 const ROOMS=[{id:'cuarto',n:'Cuarto',c:0,im:'DOG_BG'},{id:'pasteleria',n:'Pastelería',c:20,im:'ROOM_pasteleria'},{id:'noche',n:'Noche',c:25,im:'ROOM_noche'},{id:'playa',n:'Playa',c:30,im:'ROOM_playa'},{id:'jardin',n:'Jardín',c:30,im:'ROOM_jardin'},{id:'nieve',n:'Nieve',c:0,w:2,im:'ROOM_nieve'}];
 const roomImg=id=>PACKURL[(ROOMS.find(r=>r.id===id)||ROOMS[0]).im];
@@ -1580,7 +1580,9 @@ let mapSel=0;
 const canTravel=()=>{const nx=WORLDS[(S.world|0)+1];return !!nx&&(S.hT||0)>=nx.req};
 function travelNudge(){if(!canTravel()||!S.seenHelp||document.querySelector('.ov.show,.start.show,#newsOv.show'))return;S.tips=S.tips||{};const k='travel'+(S.world|0);if(S.tips[k])return;S.tips[k]=1;save();const nx=WORLDS[(S.world|0)+1];showReward({title:`¡Puedes viajar a ${nx.n}!`,sub:`Producción x${Math.pow(3,(S.world|0)+1)} para siempre`,art:`<div style="font-size:72px;line-height:1">${nx.ic}</div>`,lines:[],btn:'Ver mapa',ok:()=>setTimeout(mapOpen,250)})}
 setInterval(travelNudge,3000);
-function worldBtnRender(){if($('mapNavIc')){$('mapNavIc').textContent=worldOf(S.world).ic;$('mapDot').hidden=!canTravel();$('mapNav').classList.toggle('ready',canTravel())}const b=$('worldBtn');if(!b)return;const w=S.world|0,nx=WORLDS[w+1],f=nx?Math.min(1,(S.hT||0)/nx.req):1;
+function yardVars(w){const y=worldOf(w).yard;return y?`--grass:${y.grass};--grass2:${y.grass2};--wood:${y.wood};--wood2:${y.wood2};--cellbg:${y.cell}`:''}
+function yardTheme(){const r=document.documentElement.style,y=worldOf(S.world).yard;for(const k of ['grass','grass2','wood','wood2'])y?r.setProperty('--'+k,y[k]):r.removeProperty('--'+k);y?r.setProperty('--cellbg',y.cell):r.removeProperty('--cellbg')}
+function worldBtnRender(){yardTheme();if($('mapNavIc')){$('mapNavIc').textContent=worldOf(S.world).ic;$('mapDot').hidden=!canTravel();$('mapNav').classList.toggle('ready',canTravel())}const b=$('worldBtn');if(!b)return;const w=S.world|0,nx=WORLDS[w+1],f=nx?Math.min(1,(S.hT||0)/nx.req):1;
   b.querySelector('.wic').textContent=worldOf(w).ic;b.querySelector('.wring').style.setProperty('--f',(f*360)+'deg');b.classList.toggle('ready',canTravel())}
 function mapRender(){
   const w=S.world|0,W=worldOf(w),nx=WORLDS[w+1],R=nx?nx.req:0,h=S.hT||0,f=nx?Math.min(1,h/R):1,A=$('mapArea');
@@ -2390,7 +2392,7 @@ async function visitProfile(id){
     $('visitAcc')&&($('visitAcc').onclick=()=>respondReq(d.id,true));
     $('visitRej')&&($('visitRej').onclick=()=>respondReq(d.id,false));
     $('visitAdd')&&($('visitAdd').onclick=async()=>{try{const r=await rpc('request_friend',{p_to:d.id});sfx('Unlock');toast(r.status==='sent'?`Solicitud enviada a ${r.name}`:`¡${r.name} ahora es tu amigo!`,null);if(r.status!=='sent')NET.friends=await rpc('list_friends')||[];visitProfile(d.id)}catch(e){toast(errMsg(e),'Warning')}});
-    $('visitGrid').style.gridTemplateColumns=`repeat(${g.length>16?5:4},minmax(0,1fr))`;
+    $('visitGrid').style.cssText=yardVars(d.world);$('visitGrid').style.gridTemplateColumns=`repeat(${g.length>16?5:4},minmax(0,1fr))`;
     $('visitGrid').innerHTML=g.map(p=>`<div class="vcell">${validPup(p)?dog(p.c,p.l):''}</div>`).join('')||'<div class="empty">Su corral está vacío.</div>';
     if(!$('visitOv').classList.contains('show')){openOv('visitOv');sfx('Menu_Open')}
   }catch(e){toast('No se pudo abrir el perfil: '+errMsg(e),'Warning')}
