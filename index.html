@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dogus · いぬコレクター</title>
+<meta name="description" content="Juego gratis de perritos coleccionables: abre sobres, fusiona perritos, disfrázalos y viaja por mundos. Juega desde el celular.">
+<link rel="canonical" href="https://iroestudios-ui.github.io/Doggus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dogus">
+<meta property="og:title" content="Dogus · Juego de perritos coleccionables">
+<meta property="og:description" content="Juego gratis de perritos coleccionables: abre sobres, fusiona perritos, disfrázalos y viaja por mundos. Juega desde el celular.">
+<meta property="og:url" content="https://iroestudios-ui.github.io/Doggus/">
+<meta property="og:image" content="https://iroestudios-ui.github.io/Doggus/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iroestudios-ui.github.io/Doggus/og.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -2640,9 +2653,7 @@ const PILE=[
 ];
 function newsHTML(){
   const pile=PILE.map(([c,l,x,y,w,r,z,sil])=>`<div class="pp${sil?' sil':''}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${r}deg);z-index:${z}">${dog(c,l)}</div>`).join('');
-  return `<section class="news-sec sec-more"><h3>Huesos más difíciles</h3>
-    <p>Playa pide 200 huesos y Nieve 300. Los mundos ya no multiplican la producción.</p></section>
-  <section class="news-sec sec-shiny"><h3>Mapa de mundos</h3>
+  return `<section class="news-sec sec-shiny"><h3>Mapa de mundos</h3>
     <div class="nv-art row" style="height:80px;font-size:54px;gap:18px"><span>🏘️</span><span>🏖️</span><span>❄️</span></div>
     <p>Toca Mapa abajo. Viaja a otros mundos por perritos que solo salen ahí.</p></section>
   <section class="news-sec sec-more"><h3>Fondos, Horno y Golosinas</h3>
