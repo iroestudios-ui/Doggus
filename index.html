@@ -491,7 +491,7 @@ details.done .up{background:var(--panel)}
 </div></div></div>
 <div class="ov dogpage" id="dogPage" aria-label="Mi perrito"><div class="dp-in">
   <div class="dp-scene"><div class="dp-room" id="dogRoom"></div>
-    <div class="dp-top"><button class="icon-btn" id="dogBack" aria-label="Volver">‹</button><h2>Mi perrito</h2><span class="dp-n" id="dogCount"></span></div>
+    <div class="dp-top"><button class="icon-btn" id="dogBack" aria-label="Volver">‹</button><h2>Mi perrito</h2><span class="dp-n" id="dogCount"></span><button class="icon-btn dp-share" id="dogShare" aria-label="Compartir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
     <div class="dp-dog" id="dogPrev"></div>
     <button class="dp-arr l" id="dogPrevBtn" aria-label="Anterior">‹</button><button class="dp-arr r" id="dogNextBtn" aria-label="Siguiente">›</button>
   </div>
@@ -590,6 +590,20 @@ details.done .up{background:var(--panel)}
 .addf .chip{min-height:46px;background:var(--violet);color:#fff;box-shadow:0 3px 0 #4A3290}
 .fl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .fr{background:var(--bg);border-radius:16px;padding:10px 12px}
+.mava{width:38px;height:38px;flex:none;border-radius:11px;overflow:hidden;background:#FCE3C6;cursor:pointer}.mava .ava{width:100%;height:100%;border-radius:0;background:transparent;box-shadow:none}
+.fr-head{display:flex;gap:10px;align-items:center}.fr-head .fr-top{flex:1;min-width:0}
+.rk.has-ava{grid-template-columns:28px 38px minmax(0,1fr) auto;cursor:pointer}
+.reqs{margin-top:12px;background:#EDE5FF;border-radius:16px;padding:10px 12px}.reqs h4{margin:0 0 6px;font:600 15px Fredoka,sans-serif;color:#4A3290}
+.rq{display:flex;align-items:center;gap:10px;padding:4px 0}.rq b{flex:1;min-width:0;font:600 16px Fredoka,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rq button{min-height:36px;padding:0 12px;border-radius:11px;font:600 14px Fredoka,sans-serif;box-shadow:0 3px 0 var(--line);background:var(--panel)}.rq button.ok{background:var(--violet);color:#fff;box-shadow:0 3px 0 #4A3290}
+.sheet.vis .vis-top{display:flex;gap:12px;align-items:center}
+.vis-ava{width:112px;height:112px;flex:none;border-radius:20px;overflow:hidden;position:relative;background:#F9E6DF center bottom/cover no-repeat;box-shadow:0 4px 0 var(--line)}
+.vis-ava .ava{position:absolute;left:4%;bottom:2%;width:92%;height:auto;aspect-ratio:1;background:transparent;border-radius:0;box-shadow:none}
+.vis-txt{min-width:0}.vis-txt h2{margin:0 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vis-txt p{margin:0;font-size:13px}
+.vis-acts{display:flex;gap:8px;margin:12px 0 8px}.vis-acts .btn{margin:0;flex:1;min-height:46px;font-size:15px}.vis-acts .btn:disabled{opacity:.5}
+.dp-share{color:#8A5A3C}
+.shr-img{border-radius:18px;overflow:hidden;box-shadow:0 4px 0 var(--line);margin:6px auto 0;width:min(100%,46svh*.8)}.shr-img img{display:block;width:100%;aspect-ratio:4/5;background:#F9E6DF}
+.shr-btns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}.shr-btns .btn{margin-top:10px}
 .fr-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .fr-top b{font:600 17px Fredoka,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fr-top small{color:var(--soft);font-size:12.5px;white-space:nowrap}
@@ -639,7 +653,7 @@ details.done .up{background:var(--panel)}
 .dp-room .rbase{fill:#F2CFAA}.dp-room .rfloor{fill:#E8C29A}.dp-room .rboard{stroke:#DBAF85}
 :root[data-theme=dark] .dp-room .rw{fill:#46375A}:root[data-theme=dark] .dp-room .rdots{fill:#514067}:root[data-theme=dark] .dp-room .rwin{fill:#26335E}:root[data-theme=dark] .dp-room .rsun{fill:#F3E7B8}
 :root[data-theme=dark] .dp-room .rfloor{fill:#5A4460}:root[data-theme=dark] .dp-room .rboard{stroke:#4C3852}:root[data-theme=dark] .dp-room .rbase{fill:#634C6A}:root[data-theme=dark] .dp-room .rcur{fill:#A8738C}
-.dp-top{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px}
+.dp-top{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 12px}
 .dp-top h2{margin:0;font-size:22px;color:#5A3A22;text-shadow:0 2px 0 rgba(255,255,255,.6)}:root[data-theme=dark] .dp-top h2{color:#FFE6CF;text-shadow:none}
 .dp-top .icon-btn{font:700 30px/1 Fredoka,sans-serif;background:rgba(255,248,240,.92);box-shadow:0 3px 0 rgba(107,63,29,.18)}
 .dp-n{background:rgba(255,248,240,.92);border-radius:12px;padding:5px 10px;font:700 13px Nunito,sans-serif;color:#8A6A5E}
@@ -789,11 +803,17 @@ details.done .up{background:var(--panel)}
   <button class="btn" id="nameOk">Listo</button>
   <button class="btn ghosty" id="nameCancel">Ahora no</button>
 </div></div>
-<div class="ov" id="visitOv"><div class="sheet">
-  <h2 id="visitName">Corral</h2><p id="visitInfo"></p>
+<div class="ov" id="visitOv"><div class="sheet vis">
+  <div class="vis-top"><div class="vis-ava" id="visitAva"></div><div class="vis-txt"><h2 id="visitName">Perfil</h2><p id="visitInfo"></p></div></div>
+  <div class="vis-acts" id="visitActs"></div>
   <div class="vgrid" id="visitGrid"></div>
-  <button class="btn" id="visitPet">Acariciar</button>
   <button class="btn ghosty" id="visitClose">Volver</button>
+</div></div>
+<div class="ov" id="shareOv"><div class="sheet shr">
+  <h2>Mi perrito</h2>
+  <div class="shr-img"><img id="shareImg" alt="Mi perrito"></div>
+  <div class="shr-btns"><button class="btn" id="shareGo">Compartir</button><button class="btn ghosty" id="shareSave">Guardar</button></div>
+  <button class="btn ghosty" id="shareClose">Cerrar</button>
 </div></div>
 <div class="ov" id="pickOv"><div class="sheet">
   <h2 id="pickTitle">Regalar un perrito</h2><p>Elige uno de tus perritos. Saldrá de tu corral.</p>
@@ -1479,6 +1499,63 @@ function avaHTML(cfg,cls=''){
   return `<div class="ava ${cls}" style="${bg?'background:'+bg.bg:''}">${bg&&bg.svg?lay(bg):''}<img class="ab" src="${PACKURL.AVA}" alt="">${['body','acc','face','hat'].map(k=>lay(ACCI(cfg[k]),cfg[k+'C'])).join('')}${fr?`<i class="fr" style="box-shadow:${fr.frame}"></i>`:''}</div>`;
 }
 function giveAcc(r){const pool=ACC.filter(a=>a.r===r&&!S.accs.includes(a.id));if(!pool.length)return null;const a=pool[Math.floor(Math.random()*pool.length)];S.accs.push(a.id);return a}
+/* ---------- Compartir Mi perrito ---------- */
+const GAME_URL='https://iroestudios-ui.github.io/Doggus/';
+function fltParse(str){const out=[];(str||'').replace(/([a-z-]+)\(([^)]+)\)/g,(m,n,v)=>{out.push([n,parseFloat(v)])});return out}
+function fltMat(n,v){const M=(a)=>a;
+  if(n==='sepia'){const a=1-Math.min(1,v);return M([.393+.607*a,.769-.769*a,.189-.189*a,.349-.349*a,.686+.314*a,.168-.168*a,.272-.272*a,.534-.534*a,.131+.869*a])}
+  if(n==='saturate')return M([.213+.787*v,.715-.715*v,.072-.072*v,.213-.213*v,.715+.285*v,.072-.072*v,.213-.213*v,.715-.715*v,.072+.928*v]);
+  if(n==='hue-rotate'){const r=v*Math.PI/180,c=Math.cos(r),q=Math.sin(r);return M([.213+c*.787-q*.213,.715-c*.715-q*.715,.072-c*.072+q*.928,.213-c*.213+q*.143,.715+c*.285+q*.140,.072-c*.072-q*.283,.213-c*.213-q*.787,.715-c*.715+q*.715,.072+c*.928+q*.072])}
+  if(n==='grayscale'){const a=1-Math.min(1,v);return M([.2126+.7874*a,.7152-.7152*a,.0722-.0722*a,.2126-.2126*a,.7152+.2848*a,.0722-.0722*a,.2126-.2126*a,.7152-.7152*a,.0722+.9278*a])}
+  return null}
+function fltApply(cx,w,h,str){const L=fltParse(str);if(!L.length)return;const im=cx.getImageData(0,0,w,h),d=im.data;
+  const ops=L.map(([n,v])=>n==='brightness'?{k:'b',v}:n==='contrast'?{k:'c',v}:{k:'m',m:fltMat(n,v)}).filter(o=>o.k!=='m'||o.m);
+  const cl=x=>x<0?0:x>1?1:x;
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    for(const o of ops){if(o.k==='b'){r=cl(r*o.v);g=cl(g*o.v);b=cl(b*o.v)}else if(o.k==='c'){const f=.5-.5*o.v;r=cl(r*o.v+f);g=cl(g*o.v+f);b=cl(b*o.v+f)}else{const m=o.m,R=r,G=g,B=b;r=cl(m[0]*R+m[1]*G+m[2]*B);g=cl(m[3]*R+m[4]*G+m[5]*B);b=cl(m[6]*R+m[7]*G+m[8]*B)}}
+    d[i]=r*255;d[i+1]=g*255;d[i+2]=b*255}
+  cx.putImageData(im,0,0)}
+const imgLoad=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+async function avaDraw(cx,cfg,X,Y,Sz){
+  cx.drawImage(await imgLoad(PACKURL.AVA),X,Y,Sz,Sz);
+  for(const k of ['body','acc','face','hat']){const a=ACCI(cfg[k]);if(!a||!a.im)continue;const [x,y,w,h]=a.box,im=await imgLoad(PACKURL[a.im]);
+    const W=Math.max(1,Math.round(w/300*Sz)),H=Math.max(1,Math.round(h/300*Sz)),f=colF(a,cfg[k+'C']);
+    if(!f){cx.drawImage(im,X+x/300*Sz,Y+y/300*Sz,W,H);continue}
+    const t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d',{willReadFrequently:true});tc.drawImage(im,0,0,W,H);fltApply(tc,W,H,f);cx.drawImage(t,X+x/300*Sz,Y+y/300*Sz)}}
+function rrect(cx,x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+async function shareMake(){
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d');
+  try{await document.fonts.load('600 48px Fredoka');await document.fonts.load('500 30px Fredoka')}catch(e){}
+  const bg=await imgLoad(PACKURL.DOG_BG),sc=Math.max(W/bg.width,H/bg.height),bw=bg.width*sc,bh=bg.height*sc,bx=(W-bw)/2,by=H-bh;
+  cx.drawImage(bg,bx,by,bw,bh);
+  const rugY=by+bh*.826,Sz=840;
+  cx.save();cx.fillStyle='rgba(120,60,40,.16)';cx.beginPath();cx.ellipse(W/2,rugY+Sz*.02,Sz*.3,Sz*.05,0,0,6.283);cx.fill();cx.restore();
+  await avaDraw(cx,avaClean(S.ava),(W-Sz)/2,rugY-Sz*.92,Sz);
+  try{const lg=await imgLoad(PACKURL.LOGO),lw=440,lh=lw*lg.height/lg.width;cx.drawImage(lg,(W-lw)/2,44,lw,lh)}catch(e){}
+  const nm=(NET.me&&NET.me.name)||S.name||'';
+  cx.fillStyle='rgba(255,248,240,.94)';rrect(cx,110,H-150,W-220,112,40);cx.fill();
+  cx.textAlign='center';cx.fillStyle='#5A3A22';cx.font='600 46px Fredoka, sans-serif';cx.fillText(nm?`El perrito de ${nm}`:'Mi perrito',W/2,H-98);
+  cx.fillStyle='#9A6A7E';cx.font='500 29px Fredoka, sans-serif';cx.fillText(GAME_URL.replace('https://','').replace(/\/$/,''),W/2,H-56);
+  return await new Promise(ok=>c.toBlob(ok,'image/png'));
+}
+let SHR={blob:null,url:''};
+async function shareOpen(){
+  sfx('Menu_Open');$('shareImg').removeAttribute('src');$('shareGo').disabled=$('shareSave').disabled=true;openOv('shareOv');
+  try{const b=await shareMake();if(SHR.url)URL.revokeObjectURL(SHR.url);SHR={blob:b,url:URL.createObjectURL(b)};$('shareImg').src=SHR.url;$('shareGo').disabled=$('shareSave').disabled=false}
+  catch(e){toast('No se pudo crear la imagen','Warning');closeOv('shareOv')}
+}
+function shareSave(){const a=document.createElement('a');a.href=SHR.url;a.download='mi-perrito-dogus.png';document.body.appendChild(a);a.click();a.remove()}
+$('dogShare').onclick=shareOpen;
+$('shareClose').onclick=()=>{closeOv('shareOv');sfx('Menu_Close')};
+$('shareSave').onclick=()=>{if(!SHR.blob)return;shareSave();sfx('Purchase');toast('Imagen guardada',null)};
+$('shareGo').onclick=async()=>{
+  if(!SHR.blob)return;const f=new File([SHR.blob],'mi-perrito-dogus.png',{type:'image/png'});
+  try{navigator.clipboard&&navigator.clipboard.writeText(GAME_URL).catch(()=>{})}catch(e){}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:'Mi perrito en Dogus',text:'¡Mira mi perrito en Dogus! '+GAME_URL});toast('Link copiado: pégalo en tu historia',null)}
+    catch(e){if(e&&e.name!=='AbortError'){shareSave();toast('Imagen guardada · link copiado',null)}}
+  }else{shareSave();toast('Imagen guardada · link copiado',null)}
+};
 /* ---------- Pachinko ---------- */
 const PSLOT=[{k:'r',t:'Accesorio raro',i:'💎',c:'s-r'},{k:'v',t:'3 velas',i:'🕯️',c:'s-v'},{k:'a',t:'Accesorio',i:'🎀',c:'s-a'},{k:'g',t:'2 sobres dorados',i:'✉️',c:'s-g'},{k:'a',t:'Accesorio',i:'🎀',c:'s-a'},{k:'v',t:'3 velas',i:'🕯️',c:'s-v'},{k:'r',t:'Accesorio raro',i:'💎',c:'s-r'}];
 let PB={balls:[],pegs:[],W:0,H:0,raf:0,last:0,ai:3,aim:.5,dpr:1,R:8,y0:60,lane:0,img:{}};
@@ -1949,7 +2026,7 @@ setTimeout(()=>{musReady=true;musicSync()},300);
 document.addEventListener('visibilitychange',()=>musicSync());
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('pointerdown',e=>{
   if(e.target!==o)return;
-  if(['albumOv','helpOv','moreOv','shopOv','onOv','visitOv','pickOv','misOv'].includes(o.id)){closeOv(o.id);sfx('Menu_Close')}
+  if(['albumOv','helpOv','moreOv','shopOv','onOv','visitOv','pickOv','misOv','shareOv'].includes(o.id)){closeOv(o.id);sfx('Menu_Close')}
 }));
 
 /* ---------- Online (Supabase) ---------- */
@@ -1993,12 +2070,15 @@ function startPresence(){
     ch.subscribe(async st=>{if(st==='SUBSCRIBED'){try{await ch.track({t:Date.now()})}catch(e){}}});
   }catch(e){}
 }
-function myPublic(){return{grid:S.corrals.flat().map(p=>p&&{c:p.c,l:p.l}),huesos:S.hT,album:S.disc.length,rate:Math.round(rateNow()*100)/100}}
+function avaClean(o){const r={};if(!o||typeof o!=='object')return r;for(const [k] of SLOTS){const id=o[k];if(typeof id==='string'&&ACC.some(a=>a.id===id&&a.s===k)){r[k]=id;const c=o[k+'C'];if(Number.isInteger(c)&&c>0&&c<ACOL.length)r[k+'C']=c}}return r}
+function miniAva(o,pid){return `<span class="mava"${pid?` data-pid="${esc(pid)}"`:''}>${avaHTML(avaClean(o))}</span>`}
+function myPublic(){const o={grid:S.corrals.flat().map(p=>p&&{c:p.c,l:p.l}),huesos:S.hT,album:S.disc.length,rate:Math.round(rateNow()*100)/100};if(!NET.noAva)o.ava=avaClean(S.ava);return o}
 async function netPush(force){
   if(!NET.me)return;
   const pub=myPublic(),sig=JSON.stringify(pub);
   if(!force&&sig===NET.pushed)return;
-  const {error}=await NET.sb.from('players').update({...pub,last_seen:new Date().toISOString()}).eq('id',NET.uid);
+  let {error}=await NET.sb.from('players').update({...pub,last_seen:new Date().toISOString()}).eq('id',NET.uid);
+  if(error&&!NET.noAva&&/ava/i.test(error.message||'')){NET.noAva=true;delete pub.ava;({error}=await NET.sb.from('players').update({...pub,last_seen:new Date().toISOString()}).eq('id',NET.uid))}
   if(error)throw error;NET.pushed=sig;
 }
 async function netSync(force){
@@ -2019,7 +2099,7 @@ setInterval(()=>cloudPush(false),60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){netSync(false);cloudPush(true)}});
 
 function renderOnBadge(){
-  const n=(NET.inbox.gifts||0)+(NET.inbox.pets||0);
+  const n=(NET.inbox.gifts||0)+(NET.inbox.pets||0)+(NET.inbox.reqs||0);
   $('onDot').hidden=!(n>0||(NET.coop&&coopClaimable()));
   $('onTxt').textContent=NET.state==='ready'?(n?`${n} nuevo${n>1?'s':''}`:`${NET.online.size||1} en línea`):NET.state==='error'?'Sin conexión':'Online';
 }
@@ -2044,7 +2124,8 @@ function renderOnline(){
   const ib=NET.inbox,parts=[];
   if(ib.gifts)parts.push(`${ib.gifts} regalo${ib.gifts>1?'s':''}`);
   if(ib.pets)parts.push(`${ib.pets} caricia${ib.pets>1?'s':''}`);
-  $('inboxBox').innerHTML=parts.length?`<div class="inbox"><div><b>Te llegaron ${parts.join(' y ')}</b></div><button class="chip" id="claimBtn">Abrir</button></div>`:'';
+  const gp=(ib.gifts||0)+(ib.pets||0);
+  $('inboxBox').innerHTML=gp?`<div class="inbox"><div><b>Te llegaron ${parts.join(' y ')}</b></div><button class="chip" id="claimBtn">Abrir</button></div>`:'';
   $('tabs').hidden=false;
   $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===NET.tab));
   $('copyCode').onclick=async()=>{sfx('Button_Pressed');try{await navigator.clipboard.writeText(m.friend_code);toast('Código copiado: '+m.friend_code,null)}catch(e){toast('Tu código es '+m.friend_code,null)}};
@@ -2055,11 +2136,11 @@ function renderOnline(){
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;NET.tab=b.dataset.t;sfx('Clicked_Out');renderOnline();loadTab()});
 async function loadTab(){
   try{
-    if(NET.tab==='friends'){NET.friends=await rpc('list_friends')||[];S.stats=S.stats||{};S.stats.friends=Math.max(S.stats.friends||0,NET.friends.length)}
+    if(NET.tab==='friends'){try{NET.reqs=await rpc('list_requests')||[]}catch(e){NET.reqs=[]}NET.friends=await rpc('list_friends')||[];S.stats=S.stats||{};S.stats.friends=Math.max(S.stats.friends||0,NET.friends.length)}
     if(NET.tab==='rank'){
       if(NET.rankScope==='week'){try{NET.wk=await rpc('weekly_rank')}catch(e){NET.wk={off:1}}NET.rank=(NET.wk&&NET.wk.top)||[]}
-      else if(NET.rankScope==='global'){const {data,error}=await NET.sb.from('players').select('id,name,huesos,album,rate').order('huesos',{ascending:false}).order('rate',{ascending:false}).limit(50);if(error)throw error;NET.rank=data||[]}
-      else{NET.friends=await rpc('list_friends')||[];NET.rank=[...NET.friends,{id:NET.uid,name:NET.me.name,...myPublic()}].sort((a,b)=>b.huesos-a.huesos||b.rate-a.rate)}
+      else if(NET.rankScope==='global'){const {data,error}=await NET.sb.from('players').select(NET.noAva?'id,name,huesos,album,rate':'id,name,huesos,album,rate,ava').order('huesos',{ascending:false}).order('rate',{ascending:false}).limit(50);if(error&&!NET.noAva&&/ava/i.test(error.message||'')){NET.noAva=true;return loadTab()}if(error)throw error;NET.rank=data||[]}
+      else{NET.friends=await rpc('list_friends')||[];NET.rank=[...NET.friends,{id:NET.uid,name:NET.me.name,...myPublic(),ava:S.ava}].sort((a,b)=>b.huesos-a.huesos||b.rate-a.rate)}
     }
     if(NET.tab==='coop')NET.coop=await rpc('coop_status');
     renderTab();renderOnBadge();
@@ -2073,7 +2154,7 @@ function wkHTML(){
   const pr=p=>p===1?'5 Dorados':p===2?'4 Dorados':p===3?'3 Dorados':p<=10?'2 Dorados':p<=50?'1 Dorado':'2 Normales';
   const me=w.me,inTop=w.top.some(r=>r.id===NET.uid);
   return seg+`<div class="wkinfo"><b>Fusiones de la semana</b><small>Se reinicia en ${d} d ${h} h · premios al terminar: 1º 5 Dorados · 2º 4 · 3º 3 · top 10: 2 · top 50: 1</small></div>
-  <div class="fl">${w.top.length?w.top.map((r,i)=>`<div class="rk${r.id===NET.uid?' me-row':''}"><span class="pos">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><div><b>${esc(r.name)}</b><small>premio: ${pr(i+1)}</small></div><span class="sc">${fmt(r.merges)}</span></div>`).join(''):'<div class="empty">Nadie ha fusionado esta semana. ¡Sé el primero!</div>'}
+  <div class="fl">${w.top.length?w.top.map((r,i)=>`<div class="rk${r.id===NET.uid?' me-row':''}" data-pid="${esc(r.id)}" style="cursor:pointer"><span class="pos">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><div><b>${esc(r.name)}</b><small>premio: ${pr(i+1)}</small></div><span class="sc">${fmt(r.merges)}</span></div>`).join(''):'<div class="empty">Nadie ha fusionado esta semana. ¡Sé el primero!</div>'}
   ${me&&!inTop?`<div class="rk me-row"><span class="pos">${me.pos}</span><div><b>Tú</b><small>premio: ${pr(me.pos)}</small></div><span class="sc">${fmt(me.merges)}</span></div>`:''}
   ${!me?`<div class="empty" style="padding:8px">Fusiona perritos para entrar al ranking de esta semana.</div>`:''}</div>`;
 }
@@ -2089,16 +2170,18 @@ function ago(t){const s=(Date.now()-new Date(t).getTime())/1000;if(s<90)return'r
 function renderTab(){
   const body=$('tabBody');
   if(NET.tab==='friends'){
+    const rq=NET.reqs||[];
     body.innerHTML=`<div class="addf"><input id="codeIn" maxlength="6" placeholder="Código de amigo" autocomplete="off" aria-label="Código de amigo"><button class="chip" id="addBtn">Agregar</button></div>
-    <div class="fl">${NET.friends.length?NET.friends.map(f=>`<div class="fr"><div class="fr-top"><b>${NET.online.has(f.id)?'<span class="live"></span>':''}${esc(f.name)}</b><small>${f.album}/${ALB} · ${f.huesos} huesos · ${NET.online.has(f.id)?'en línea':ago(f.last_seen)}</small></div>
-      <div class="fr-act"><button data-a="visit" data-id="${esc(f.id)}">Visitar</button><button data-a="pet" data-id="${esc(f.id)}"${f.petted_today?' disabled':''}>${f.petted_today?'Acariciado':'Acariciar'}</button><button data-a="gift" data-id="${esc(f.id)}">Regalar</button></div></div>`).join('')
+    ${rq.length?`<div class="reqs"><h4>Solicitudes</h4>${rq.map(r=>`<div class="rq">${miniAva(r.ava,r.id)}<b>${esc(r.name)}</b><button class="ok" data-rq="1" data-id="${esc(r.id)}">Aceptar</button><button data-rq="0" data-id="${esc(r.id)}">Rechazar</button></div>`).join('')}</div>`:''}
+    <div class="fl">${NET.friends.length?NET.friends.map(f=>`<div class="fr"><div class="fr-head">${miniAva(f.ava,f.id)}<div class="fr-top"><b>${NET.online.has(f.id)?'<span class="live"></span>':''}${esc(f.name)}</b><small>${f.album}/${ALB} · ${f.huesos} huesos · ${NET.online.has(f.id)?'en línea':ago(f.last_seen)}</small></div></div>
+      <div class="fr-act"><button data-a="visit" data-id="${esc(f.id)}">Ver perfil</button><button data-a="pet" data-id="${esc(f.id)}"${f.petted_today?' disabled':''}>${f.petted_today?'Acariciado':'Acariciar'}</button><button data-a="gift" data-id="${esc(f.id)}">Regalar</button></div></div>`).join('')
       :'<div class="empty">Aún no tienes amigos. Comparte tu código o escribe el de un amigo arriba.</div>'}</div>`;
     $('addBtn').onclick=addFriend;
     $('codeIn').onkeydown=e=>{if(e.key==='Enter')addFriend()};
   }else if(NET.tab==='rank'){
     if(NET.rankScope==='week'){body.innerHTML=wkHTML();body.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{NET.rankScope=b.dataset.s;NET.rank=[];sfx('Clicked_Out');renderTab();loadTab()});return}
     body.innerHTML=`<div class="seg"><button data-s="week">Semanal</button><button data-s="global" class="${NET.rankScope==='global'?'on':''}">Global</button><button data-s="friends" class="${NET.rankScope==='friends'?'on':''}">Amigos</button></div>
-    <div class="fl">${NET.rank.length?NET.rank.map((r,i)=>`<div class="rk${r.id===NET.uid?' me-row':''}"><span class="pos">${i+1}</span><div><b>${esc(r.name)}</b><small>${r.album}/${ALB} disfraces · ${fmt(r.rate)}/s</small></div><span class="sc">${r.huesos} huesos</span></div>`).join(''):'<div class="empty">Cargando…</div>'}</div>`;
+    <div class="fl">${NET.rank.length?NET.rank.map((r,i)=>`<div class="rk has-ava${r.id===NET.uid?' me-row':''}" data-pid="${esc(r.id)}"><span class="pos">${i+1}</span>${miniAva(r.ava)}<div><b>${esc(r.name)}</b><small>${r.album}/${ALB} disfraces · ${fmt(r.rate)}/s</small></div><span class="sc">${r.huesos} huesos</span></div>`).join(''):'<div class="empty">Cargando…</div>'}</div>`;
     body.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{NET.rankScope=b.dataset.s;NET.rank=[];sfx('Clicked_Out');renderTab();loadTab()});
   }else{
     const c=NET.coop;
@@ -2117,14 +2200,16 @@ function renderTab(){
   }
 }
 $('tabBody').addEventListener('click',e=>{
+  const q=e.target.closest('.rq button');if(q){respondReq(q.dataset.id,q.dataset.rq==='1');return}
+  const pv=e.target.closest('[data-pid]');if(pv&&!e.target.closest('.fr-act')){const id=pv.dataset.pid;if(id===NET.uid){closeOv('onOv');dogOpen()}else visitProfile(id);return}
   const b=e.target.closest('.fr-act button');if(!b||b.disabled)return;
   const f=NET.friends.find(x=>x.id===b.dataset.id);if(!f)return;
-  if(b.dataset.a==='visit')visit(f);else if(b.dataset.a==='pet')petFriend(f);else openPick(f);
+  if(b.dataset.a==='visit')visitProfile(f.id);else if(b.dataset.a==='pet')petFriend(f);else openPick(f);
 });
 async function addFriend(){
   const code=($('codeIn').value||'').trim().toUpperCase();
   if(code.length<6){toast('El código tiene 6 letras','Warning');return}
-  try{const r=await rpc('add_friend',{p_code:code});sfx('Unlock');toast(`¡${r.name} ahora es tu amigo!`,null);$('codeIn').value='';NET.friends=await rpc('list_friends')||[];renderTab()}
+  try{const r=await rpc('add_friend',{p_code:code});sfx('Unlock');toast(r.status==='sent'?`Solicitud enviada a ${r.name}`:`¡${r.name} ahora es tu amigo!`,null);$('codeIn').value='';NET.friends=await rpc('list_friends')||[];renderTab()}
   catch(e){toast(errMsg(e),'Warning')}
 }
 async function petFriend(f){
@@ -2133,23 +2218,39 @@ async function petFriend(f){
     f.petted_today=true;
     if(ok){const v=Math.max(10,rateNow()*30);addCoins(v);mprog('friend');sfx('Dialogue_Expression');toast(`Acariciaste a los perritos de ${f.name}: +${fmt(v)} monedas`,null)}
     else toast('Ya lo acariciaste hoy','Cancel');
-    renderTab();if($('visitOv').classList.contains('show'))$('visitPet').disabled=true;
+    renderTab();if($('visitOv').classList.contains('show')&&$('visitPet')){$('visitPet').disabled=true;$('visitPet').textContent='Acariciado'}
   }catch(e){toast(errMsg(e),'Warning')}
 }
 const validPup=p=>p&&typeof p==='object'&&C(p.c)&&Number.isInteger(p.l)&&p.l>=1&&p.l<=4;
-async function visit(f){
+async function respondReq(id,ok){
+  try{const r=await rpc('respond_request',{p_from:id,p_accept:ok});sfx(ok?'Unlock':'Clicked_Out');toast(ok?`¡${r.name} ahora es tu amigo!`:'Solicitud rechazada',null);
+    NET.reqs=(NET.reqs||[]).filter(x=>x.id!==id);NET.inbox.reqs=Math.max(0,(NET.inbox.reqs||1)-1);if(ok)NET.friends=await rpc('list_friends')||[];renderTab();renderOnBadge();
+    if($('visitOv').classList.contains('show')&&NET.vis&&NET.vis.id===id)visitProfile(id)}
+  catch(e){toast(errMsg(e),'Warning')}
+}
+async function visitProfile(id){
   try{
-    const {data,error}=await NET.sb.from('players').select('name,grid,huesos,album,rate').eq('id',f.id).single();
-    if(error)throw error;
-    const g=Array.isArray(data.grid)?data.grid.slice(0,75):[];
-    $('visitName').textContent=(g.length>25?'Corrales de ':'Corral de ')+data.name;
-    $('visitInfo').textContent=`${data.album}/${ALB} disfraces · ${data.huesos} huesos · ${fmt(data.rate)} monedas/s`;
+    let d;try{d=await rpc('get_profile',{p_id:id})}catch(e){const {data,error}=await NET.sb.from('players').select('id,name,grid,huesos,album,rate').eq('id',id).single();if(error)throw error;const fr=NET.friends.find(x=>x.id===id);d={...data,friend:!!fr,petted:fr&&fr.petted_today,old:1}}
+    if(!d)throw new Error('No existe');NET.vis=d;
+    const g=Array.isArray(d.grid)?d.grid.slice(0,75):[];
+    $('visitName').textContent=d.name;
+    $('visitInfo').textContent=`${d.album}/${ALB} disfraces · ${d.huesos} huesos · ${fmt(d.rate)}/s`;
+    $('visitAva').style.backgroundImage=`url(${PACKURL.DOG_BG})`;$('visitAva').innerHTML=avaHTML(avaClean(d.ava));
+    const A=$('visitActs');
+    if(d.friend)A.innerHTML=`<button class="btn" id="visitPet"${d.petted?' disabled':''}>${d.petted?'Acariciado':'Acariciar'}</button><button class="btn ghosty" id="visitGift">Regalar</button>`;
+    else if(d.incoming)A.innerHTML=`<button class="btn" id="visitAcc">Aceptar solicitud</button><button class="btn ghosty" id="visitRej">Rechazar</button>`;
+    else if(d.sent)A.innerHTML=`<button class="btn" disabled>Solicitud enviada</button>`;
+    else A.innerHTML=d.old?'':`<button class="btn" id="visitAdd">Agregar amigo</button>`;
+    const fo={id:d.id,name:d.name,petted_today:!!d.petted};
+    $('visitPet')&&($('visitPet').onclick=()=>petFriend(NET.friends.find(x=>x.id===d.id)||fo));
+    $('visitGift')&&($('visitGift').onclick=()=>{closeOv('visitOv');openPick(NET.friends.find(x=>x.id===d.id)||fo)});
+    $('visitAcc')&&($('visitAcc').onclick=()=>respondReq(d.id,true));
+    $('visitRej')&&($('visitRej').onclick=()=>respondReq(d.id,false));
+    $('visitAdd')&&($('visitAdd').onclick=async()=>{try{const r=await rpc('request_friend',{p_to:d.id});sfx('Unlock');toast(r.status==='sent'?`Solicitud enviada a ${r.name}`:`¡${r.name} ahora es tu amigo!`,null);if(r.status!=='sent')NET.friends=await rpc('list_friends')||[];visitProfile(d.id)}catch(e){toast(errMsg(e),'Warning')}});
     $('visitGrid').style.gridTemplateColumns=`repeat(${g.length>16?5:4},minmax(0,1fr))`;
     $('visitGrid').innerHTML=g.map(p=>`<div class="vcell">${validPup(p)?dog(p.c,p.l):''}</div>`).join('')||'<div class="empty">Su corral está vacío.</div>';
-    $('visitPet').disabled=!!f.petted_today;$('visitPet').textContent=f.petted_today?'Ya lo acariciaste hoy':'Acariciar a sus perritos';
-    $('visitPet').onclick=()=>petFriend(f);
-    openOv('visitOv');sfx('Menu_Open');
-  }catch(e){toast('No se pudo visitar: '+errMsg(e),'Warning')}
+    if(!$('visitOv').classList.contains('show')){openOv('visitOv');sfx('Menu_Open')}
+  }catch(e){toast('No se pudo abrir el perfil: '+errMsg(e),'Warning')}
 }
 $('visitClose').onclick=()=>{closeOv('visitOv');sfx('Menu_Close')};
 let pick={f:null,i:-1};
@@ -2385,7 +2486,7 @@ if(AUTH_ERR){
 }
 {const t=sessionStorage.getItem('perritos-toast');if(t){sessionStorage.removeItem('perritos-toast');setTimeout(()=>toast(t,'Success'),700)}}
 /* ---------- Novedades ---------- */
-const GAME_VER=9;
+const GAME_VER=10;
 // [cadena, nivel, left%, top%, ancho%, giro°, z] — montón orgánico: atrás más chicos y en silueta, adelante con color.
 const PILE=[
   ['videojuegos',4,36,0,22,-4,1,1],['series',4,56,4,21,8,2,1],['videojuegos',3,16,10,22,-11,3,1],['series',3,68,16,24,12,4,1],
@@ -2393,7 +2494,10 @@ const PILE=[
 ];
 function newsHTML(){
   const pile=PILE.map(([c,l,x,y,w,r,z,sil])=>`<div class="pp${sil?' sil':''}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${r}deg);z-index:${z}">${dog(c,l)}</div>`).join('');
-  return `<section class="news-sec sec-more"><span class="lbl">CAMBIO</span><h3>Concurso más justo</h3>
+  return `<section class="news-sec sec-shiny"><span class="lbl">NUEVO</span><h3>Perfiles</h3>
+    <div class="nv-art row nv-pd"><div class="nv-ava">${avaHTML(avaClean(S.ava))}</div></div>
+    <p>Toca a cualquier jugador para ver su perrito y agregarlo. Comparte el tuyo desde Mi perrito.</p></section>
+  <section class="news-sec sec-more"><span class="lbl">CAMBIO</span><h3>Concurso más justo</h3>
     <p>Los huesos ahora dependen de tus monedas totales, no de cuántos concursos hagas. Revisa si tienes huesos por cobrar.</p></section>
   <section class="news-sec sec-pups"><span class="lbl">NUEVOS PERRITOS</span><h3>¡Series y videojuegos!</h3>
     <div class="pile">${pile}<span class="q" style="left:40%;top:0%">?</span><span class="q" style="left:76%;top:8%;animation-delay:.4s">?</span><span class="q" style="left:16%;top:6%;animation-delay:.8s">?</span></div>
