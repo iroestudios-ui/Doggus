@@ -273,6 +273,11 @@ h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 .pack::after{content:'';position:absolute;left:14px;right:14px;bottom:5px;height:5px;background:rgba(255,255,255,.8);transform:scaleX(0);transform-origin:left;border-radius:3px;pointer-events:none}
 .pack.holding::after{transform:scaleX(1);transition:transform .55s linear .08s}
 .reveal.bulk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px;margin:4px auto 0}
+.bkc.fly{animation:none}
+.bkc.fly.pkup .new{animation:pknew .45s .1s cubic-bezier(.3,1.8,.5,1) both}
+.big-pack .stk{position:absolute;inset:0;z-index:-1;filter:brightness(.93) drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.big-pack .stk.s1{transform:translate(20px,-10px) rotate(9deg)}.big-pack .stk.s2{transform:translate(-20px,-6px) rotate(-10deg)}
+.big-pack .pkx{position:absolute;right:-14px;top:-10px;z-index:2;font:700 22px Fredoka,sans-serif;color:#fff;background:#E0567E;border-radius:999px;padding:2px 12px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .bkc{position:relative;aspect-ratio:1;border-radius:12px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12);opacity:0;animation:bkc .38s cubic-bezier(.2,.9,.3,1.3) var(--d) forwards}
 .bkc svg{position:absolute;inset:4% 4% 10%;width:92%;height:86%}
 .bkc small{position:absolute;left:3px;bottom:2px;font:700 9px/1 Fredoka,sans-serif;color:#fff;background:rgba(59,42,42,.55);border-radius:6px;padding:2px 4px}
@@ -1458,7 +1463,9 @@ $('bigPack').onclick=()=>{
     setTimeout(()=>{
       bp.hidden=true;const rv=$('reveal');
       const info=pending.map(p=>{const co=C(p.c),isNew=discover(p.c,p.l);if(p.s)shinyFound(p.c,p.l);return {co,isNew}});
-      rv.innerHTML=pending.map((p,k)=>{const {co,isNew}=info[k],r=p.s?' pksh pkr':co.r>=1?` pkr pkr${co.r}`:'';return `<div class="card3d${r}" style="opacity:0"><div class="cin"><div class="card r${co.r}${p.s?' shiny':''}">${p.s?'<span class="new sh">✨ ¡BRILLANTE!</span>':isNew?'<span class="new">¡NUEVO!</span>':''}${dog(p.c,p.l)}<b>${co.names[p.l-1]}</b><small>${RAR[co.r]} · ${st(p.c,p.l)}</small>${p.from?`<span class="from">de ${esc(p.from)}</span>`:''}</div><div class="cb"><img src="${PACKURL.PZ_ball}" alt=""></div></div></div>`}).join('');
+      const bulk=packCount>1;rv.classList.toggle('bulk',bulk);
+      if(bulk)rv.innerHTML=pending.map((p,k)=>{const {co,isNew}=info[k];return `<div class="bkc fly r${co.r}${p.s?' shiny':''}" style="opacity:0">${p.s?'<span class="new sh">✨</span>':isNew?'<span class="new">¡NUEVO!</span>':''}${dog(p.c,p.l)}<small>${st(p.c,p.l)}</small></div>`}).join('');
+      else rv.innerHTML=pending.map((p,k)=>{const {co,isNew}=info[k],r=p.s?' pksh pkr':co.r>=1?` pkr pkr${co.r}`:'';return `<div class="card3d${r}" style="opacity:0"><div class="cin"><div class="card r${co.r}${p.s?' shiny':''}">${p.s?'<span class="new sh">✨ ¡BRILLANTE!</span>':isNew?'<span class="new">¡NUEVO!</span>':''}${dog(p.c,p.l)}<b>${co.names[p.l-1]}</b><small>${RAR[co.r]} · ${st(p.c,p.l)}</small>${p.from?`<span class="from">de ${esc(p.from)}</span>`:''}</div><div class="cb"><img src="${PACKURL.PZ_ball}" alt=""></div></div></div>`}).join('');
       const cards=[...rv.children],rr=rv.getBoundingClientRect(),ox=sr.left-sh.scrollLeft+cx,oy=sr.top-sh.scrollTop+cy;
       const run=pkRun={t:[],an:[],left:pending.length,done:false,fin:()=>{$('packDone').hidden=false;sh.classList.remove('revealing');if(pkRun===run)pkRun=null}};
       const reveal=(k,quiet)=>{const p=pending[k],w=cards[k];if(!w||w.dataset.up)return;w.dataset.up=1;
@@ -1473,14 +1480,14 @@ $('bigPack').onclick=()=>{
       };
       run.skip=()=>{run.t.forEach(clearTimeout);run.t=[];run.an.forEach(a=>{try{a.finish()}catch(e){}});cards.forEach((w,k)=>{w.style.opacity=1;reveal(k,true)});if(run.left<=0)run.fin()};
       cards.forEach((w,k)=>{
-        const fr=w.getBoundingClientRect(),dx=ox-(fr.left+fr.width/2),dy=oy-(fr.top+fr.height/2),gap=pending.length>3?380:520;
+        const fr=w.getBoundingClientRect(),dx=ox-(fr.left+fr.width/2),dy=oy-(fr.top+fr.height/2),gap=bulk?Math.max(70,Math.min(140,1600/pending.length)):pending.length>3?380:520;
         run.t.push(setTimeout(()=>{
           w.style.opacity=1;
           if(red||!w.animate){run.t.push(setTimeout(()=>reveal(k),150));return}
           const a=w.animate([{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${(k%2?1:-1)*14}deg)`,opacity:0},{transform:`translate(${dx*.4}px,${dy*.4-40}px) scale(.85) rotate(${(k%2?-1:1)*6}deg)`,opacity:1,offset:.55},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.25,.8,.35,1)'});
           run.an.push(a);sfx('Clicked_Out');
           const isRare=pending[k].s||C(pending[k].c).r>=1;
-          a.onfinish=()=>run.t.push(setTimeout(()=>reveal(k),isRare?520:140));
+          a.onfinish=()=>run.t.push(setTimeout(()=>reveal(k),bulk?(isRare?240:40):isRare?520:140));
         },k*gap));
       });
     },380);
@@ -1540,16 +1547,12 @@ function bulkBuy(kind){
     $('packTitle').textContent=kind==='G'?'Sobre Dorado':'Sobre Normal';$('packSub').textContent='Toca el sobre para abrirlo';
     $('bigPack').innerHTML=`<img src="${PACKURL[kind==='G'?'G':'N']}" alt="">`;$('bigPack').className='big-pack';$('bigPack').hidden=false;
     $('reveal').innerHTML='';$('reveal').classList.remove('bulk');$('packDone').hidden=true;openOv('packOv');return}
+  const im=PACKURL[kind==='G'?'G':'N'];
   $('packTitle').textContent=`${packs} ${kind==='G'?'Sobres Dorados':'Sobres Normales'}`;
-  $('packSub').textContent=spent?`Gastaste ${fmt(spent)} monedas`:'¡Gratis!';
-  $('bigPack').hidden=true;$('packDone').hidden=true;
-  const rv=$('reveal');rv.classList.add('bulk');
-  const info=items.map(p=>{const co=C(p.c),isNew=discover(p.c,p.l);if(p.s)shinyFound(p.c,p.l);return {co,isNew}});
-  rv.innerHTML=items.map((p,k)=>{const {co,isNew}=info[k];return `<div class="bkc r${co.r}${p.s?' shiny':''}" style="--d:${k*55}ms">${p.s?'<span class="new sh">✨</span>':isNew?'<span class="new">¡NUEVO!</span>':''}${dog(p.c,p.l)}<small>${st(p.c,p.l)}</small></div>`}).join('');
-  openOv('packOv');
-  const best=info.some((x,k)=>items[k].s)?'Pack_Shine':info.some(x=>x.isNew)?'Card_Registered':'Pack_Open';
-  sfx('Pack_Open');setTimeout(()=>sfx(best==='Pack_Open'?'Clicked_Out':best),items.length*55+200);
-  setTimeout(()=>{if(pending===items)$('packDone').hidden=false},Math.min(1600,items.length*55+350));
+  $('packSub').textContent=spent?`−${fmt(spent)} monedas · toca para abrir`:'¡Gratis! Toca para abrir';
+  $('bigPack').innerHTML=`<img src="${im}" alt=""><img class="stk s1" src="${im}" alt=""><img class="stk s2" src="${im}" alt=""><b class="pkx">x${packs}</b>`;
+  $('bigPack').className='big-pack';$('bigPack').hidden=false;
+  $('reveal').innerHTML='';$('reveal').classList.remove('bulk');$('packDone').hidden=true;openOv('packOv');
 }
 ['N','G'].forEach(kind=>{const b=$('pack'+kind);
   b.onclick=()=>{if(packHeld){packHeld=false;return}buyPack(kind)};
